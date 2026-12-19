@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11101a">
+  <title>HOLA PEOPLE — Meet someone new</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="HOLA PEOPLE home"><img src="logo.svg" alt="" class="brand-logo"><span>HOLA <b>PEOPLE</b></span></a>
+    <div class="header-tools"><span class="online"><i></i> A world of people awaits</span><span class="live-count" aria-live="polite"><i></i><strong id="onlineCount">0</strong> online now</span><button id="themeToggle" class="theme-toggle" type="button" aria-label="Turn dark mode on">🌙 Dark mode</button></div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">🌍 RANDOM TEXT CHAT</div>
+      <h1>Say hola to<br><span>someone new.</span></h1>
+      <p>Meet people from around the world. One conversation at a time.</p>
+      <div class="panel" id="setup">
+        <label for="nickname">Your nickname</label><input id="nickname" maxlength="24" placeholder="What should we call you?">
+        <label for="age">Your age</label><input id="age" type="number" min="18" max="120" placeholder="18+ only">
+        <label for="gender">I am</label><select id="gender"><option value="">Choose gender</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select>
+        <label class="check"><input id="adult" type="checkbox"> I confirm I am 18 years or older.</label>
+        <button id="start" class="primary">Start chatting <span>→</span></button>
+        <p class="fine">By continuing, you agree to be respectful. Do not share personal or sensitive information.</p>
+      </div>
+    </section>
+    <section class="chat" id="chat" hidden>
+      <div class="chat-head"><div><span class="pulse"></span><strong id="partner">Stranger</strong><small>Connected for a friendly chat <span class="chat-live-count"><i></i><strong id="chatOnlineCount">0</strong> online now</span></small></div><div class="chat-head-actions"><button id="chatFriends" class="quiet" type="button">👥 Friends</button><button id="addFriend" class="quiet add-friend" type="button">＋ Add Friend</button><div class="chat-menu-wrap"><button id="chatMenuToggle" class="quiet chat-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false">☰ Menu</button><div id="chatMenu" class="chat-menu" hidden><button id="backHome" type="button">← Back to Home</button><div class="chat-menu-divider"></div><button id="end" type="button">End chat</button><button id="report" type="button">Report</button><button id="block" type="button">Block</button><div class="chat-menu-divider"></div><button id="menuDarkMode" type="button">🌙 Dark mode</button><button id="menuLightMode" type="button">☀️ Light mode</button></div></div></div></div>
+      <div class="messages" id="messages"><div class="empty"><div class="bubble-icon">✦</div><h3>Say hello!</h3><p>Your conversation starts here.</p></div></div>
+      <div id="typingIndicator" class="typing-indicator" hidden><span class="typing-dots"><i></i><i></i><i></i></span><span>Stranger is typing...</span></div>
+      <form class="composer" id="messageForm"><button id="next" class="next-button" type="button">Next</button><button id="photoButton" class="photo-button" type="button" aria-label="Send a photo" title="Choose a photo to send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h2l1.2-1.5h4.6L15.5 5h2A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12" r="3.5"/></svg><span>Photo</span></button><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden><input id="message" maxlength="500" placeholder="Type a message..." autocomplete="off"><button class="primary" type="submit">Send</button></form>
+    </section>
+    <div id="friendRequestToast" class="friend-request-toast" role="status" aria-live="polite" hidden><span class="friend-toast-icon">👥</span><div><strong>New friend request!</strong><p id="friendRequestToastText">Someone wants to be your friend.</p></div><button id="friendToastClose" type="button" aria-label="Dismiss notification">×</button></div>
+    <section class="friends-panel" id="friendsPanel" hidden aria-label="Friends"><div class="friends-panel-head"><h2>My Friends</h2><button id="friendsClose" class="quiet" type="button">✕</button></div><div id="friendsContent"><p class="friends-loading">Loading friends...</p></div></section>
+    <footer>HOLA PEOPLE <span>•</span> Keep it kind. Keep it safe.</footer>
+  </main>
+  <script src="script.js"></script>
+</body></html>
