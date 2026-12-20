@@ -597,3 +597,36 @@ body.dark-mode .friend-dm-theme-grid button{background:#302a43;border-color:#514
  .friend-dm-theme-grid button{font-size:10px;min-height:32px}
  .friend-dm-theme-picker{padding:8px}
 }
+
+/* HOLA PEOPLE one-tap returning visitor landing */
+body.welcome-mode .topbar{display:none!important}
+body.welcome-mode .shell{max-width:100%;margin:0;padding:0 18px}
+body.welcome-mode .hero{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0 0}
+body.welcome-mode .hero>.eyebrow,body.welcome-mode .hero>h1,body.welcome-mode .hero>p{display:none!important}
+.welcome-panel{width:min(550px,100%);padding:38px 32px 30px;border-radius:26px;background:linear-gradient(145deg,#ffffff,#f7f6ff 58%,#f0fbf6);border:1px solid #e8e5f5;box-shadow:0 22px 65px #241b4a14;text-align:left;color:#1b2340}
+.welcome-panel[hidden]{display:none!important}
+.welcome-logo{display:block;width:70px;height:70px;object-fit:contain;margin:0 0 12px}
+.welcome-brand{font:800 15px Manrope,sans-serif;letter-spacing:1.1px;color:#2b2946}
+.welcome-brand b{color:#e92d91}
+.welcome-kicker{font-size:13px;font-weight:750;color:#7b8198;margin:10px 0 28px}
+.welcome-panel h2{font:800 clamp(29px,5vw,43px)/1.15 Manrope,sans-serif;letter-spacing:-1.4px;margin:0 0 14px;color:#1c2340}
+.welcome-subtitle{margin:0 0 14px;font-size:16px;color:#7c8296}
+.welcome-online{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 auto 22px;font-size:14px;color:#718078;font-weight:700}
+.welcome-online i{width:8px;height:8px;border-radius:50%;background:#24b985;box-shadow:0 0 0 4px #24b9851c}
+.welcome-online strong{font-size:18px;color:#263b34;font-variant-numeric:tabular-nums}
+.welcome-start{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:64px;border-radius:999px;background:linear-gradient(110deg,#9b42ff,#e92d91);color:white;font:800 17px Manrope,sans-serif;box-shadow:0 8px 22px #c83ab52b}
+.welcome-start span{font-size:24px}
+.welcome-start:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.welcome-info{margin-top:20px;text-align:center}
+.welcome-pill{display:inline-block;border-radius:999px;padding:8px 13px;background:#eeeaff;color:#6554c8;font-size:12px;font-weight:800}
+.welcome-points{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:14px 0;font-size:12px;color:#53645e}
+.welcome-points span{white-space:nowrap}
+.welcome-points span::first-letter{color:#21b786}
+.welcome-info p{margin:12px 0 0;color:#858a9b;font-size:12px;line-height:1.65}
+body.dark-mode.welcome-mode .welcome-panel{background:linear-gradient(145deg,#171c20,#111a17);border-color:#202e29;color:#e9f1ed;box-shadow:0 22px 65px #0005}
+body.dark-mode.welcome-mode .welcome-brand,body.dark-mode.welcome-mode .welcome-panel h2{color:#e9f1ed}
+body.dark-mode.welcome-mode .welcome-kicker,body.dark-mode.welcome-mode .welcome-subtitle,body.dark-mode.welcome-mode .welcome-info p{color:#98a9a2}
+body.dark-mode.welcome-mode .welcome-online strong{color:#e9f1ed}
+body.dark-mode.welcome-mode .welcome-points{color:#c5d4ce}
+body.dark-mode.welcome-mode .welcome-pill{background:#1c3a30;color:#62d5aa}
+@media(max-width:520px){body.welcome-mode .hero{padding:14px 0;justify-content:center}.welcome-panel{padding:27px 20px 23px;border-radius:22px}.welcome-logo{width:60px;height:60px}.welcome-kicker{margin-bottom:22px}.welcome-panel h2{font-size:31px}.welcome-start{height:58px}.welcome-points{gap:8px 10px;font-size:11px}}
