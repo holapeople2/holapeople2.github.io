@@ -837,6 +837,7 @@ function showFriendRequestNotification(senderName, requestId) {
     toast.classList.remove("toast-visible");
     setTimeout(() => { toast.hidden = true; }, 250);
   }, 6500);
+  toast.onclick = () => { showFriends(); toast.classList.remove("toast-visible"); setTimeout(() => { toast.hidden = true; }, 250); };
   playFriendRequestSound();
 
   if (document.hidden && "Notification" in window && Notification.permission === "granted") {
@@ -1123,35 +1124,51 @@ async function sendFriendRequest() {
     .select("id,status,sender_id,recipient_id")
     .or(`and(sender_id.eq.${currentUser.id},recipient_id.eq.${partnerUserId}),and(sender_id.eq.${partnerUserId},recipient_id.eq.${currentUser.id})`);
   if (lookupError) {
-    alert("Friend request could not be checked: " + lookupError.message);
+    showAppToast("Could not check friend status", lookupError.message);
     button.disabled = false;
     return;
   }
-  const prior = (existing || []).find(r => r.status === "accepted" || r.status === "pending");
+  const rows = existing || [];
+  const prior = rows.find(r => r.status === "accepted" || r.status === "pending");
   if (prior) {
-    alert(prior.status === "accepted" ? "You are already friends." : "A friend request is already pending.");
-    button.disabled = false;
+    if (prior.status === "accepted") {
+      button.textContent = "✓ Friends";
+      showAppToast("Already connected", "This person is already in your Friends list.");
+    } else {
+      button.textContent = prior.sender_id === currentUser.id ? "✓ Request Sent" : "↗ Request Received";
+      showAppToast("Request already exists", "A friend request is already pending.");
+    }
+    button.disabled = true;
     return;
   }
-  const { error } = await db.from("friend_requests").insert({
-    sender_id: currentUser.id,
-    recipient_id: partnerUserId,
-    status: "pending"
-  });
-  if (error) {
-    alert("Friend request failed: " + error.message);
-    button.disabled = false;
-    return;
+  const declinedByMe = rows.find(r => r.sender_id === currentUser.id && r.status === "declined");
+  if (declinedByMe) {
+    const { error } = await db.from("friend_requests").update({
+      status: "pending", updated_at: new Date().toISOString()
+    }).eq("id", declinedByMe.id);
+    if (error) {
+      showAppToast("Request could not be resent", error.message);
+      button.disabled = false;
+      return;
+    }
+  } else {
+    const { error } = await db.from("friend_requests").insert({
+      sender_id: currentUser.id, recipient_id: partnerUserId, status: "pending"
+    });
+    if (error) {
+      showAppToast("Friend request failed", error.message);
+      button.disabled = false;
+      return;
+    }
   }
   button.textContent = "✓ Request Sent";
-  alert("Friend request sent!");
+  showAppToast("Friend request sent", "Your request has been delivered.");
 }
-
 $("homeFriends")?.addEventListener("click", showFriends);
 $("chatFriends")?.addEventListener("click", showFriends);
 $("friendsClose")?.addEventListener("click", closeFriendsPanel);
 $("addFriend")?.addEventListener("click", sendFriendRequest);
-$("friendToastClose")?.addEventListener("click", () => { const toast = $("friendRequestToast"); toast.classList.remove("toast-visible"); setTimeout(() => { toast.hidden = true; }, 250); });
+$("friendToastClose")?.addEventListener("click", event => { event.stopPropagation(); const toast = $("friendRequestToast"); toast.classList.remove("toast-visible"); setTimeout(() => { toast.hidden = true; }, 250); });
 document.addEventListener("click", unlockNotificationAudio, { once: true });
 document.addEventListener("keydown", event => { if (event.key === "Escape") closeFriendsPanel(); });
 
