@@ -1153,6 +1153,9 @@ async function openFriendDirectChat(friendId, friendName) {
   document.body.classList.add("friends-screen-active");
   $("friendsPanelTitle").textContent = "Friends Chats box";
   $("friendDMName").textContent = activeFriendName;
+  applyFriendDMTheme(localStorage.getItem("hola-friend-theme-" + friendDMConversationId) || "default");
+  if ($("friendDMMoreMenu")) $("friendDMMoreMenu").hidden = true;
+  if ($("friendDMThemePicker")) $("friendDMThemePicker").hidden = true;
   await loadFriendDirectMessages(friendDMConversationId);
   closeFriendDMChannel();
   friendDMChannel = db.channel("friend-dm-" + friendDMConversationId)
@@ -1247,6 +1250,74 @@ $("friendDMForm")?.addEventListener("submit", async event => {
   clearTimeout(friendDMTypingTimer);
   sendFriendDMTyping(false);
   await loadFriendDirectMessages(friendDMConversationId);
+});
+
+const FRIEND_DM_THEMES = ["default","dark","love","flowers","spider","ocean","aurora","sunset"];
+function applyFriendDMTheme(theme) {
+  const box = $("friendDMMessages");
+  if (!box) return;
+  const selected = FRIEND_DM_THEMES.includes(theme) ? theme : "default";
+  box.dataset.theme = selected;
+  try {
+    if (friendDMConversationId) localStorage.setItem("hola-friend-theme-" + friendDMConversationId, selected);
+  } catch (e) { console.warn("Could not save chat theme", e); }
+}
+function toggleFriendDMThemePicker(forceOpen) {
+  const picker = $("friendDMThemePicker");
+  if (!picker) return;
+  const open = typeof forceOpen === "boolean" ? forceOpen : picker.hidden;
+  picker.hidden = !open;
+  if (open && $("friendDMMoreMenu")) $("friendDMMoreMenu").hidden = true;
+}
+$("friendDMMoreButton")?.addEventListener("click", event => {
+  event.stopPropagation();
+  const menu = $("friendDMMoreMenu");
+  if (!menu) return;
+  menu.hidden = !menu.hidden;
+  if ($("friendDMThemePicker")) $("friendDMThemePicker").hidden = true;
+});
+$("friendDMThemeButton")?.addEventListener("click", () => toggleFriendDMThemePicker());
+$("friendDMMoreMenu")?.querySelectorAll("[data-dm-action]")?.forEach(button => {
+  button.addEventListener("click", async () => {
+    const action = button.dataset.dmAction;
+    $("friendDMMoreMenu").hidden = true;
+    if (action === "theme") { toggleFriendDMThemePicker(true); return; }
+    if (!currentUser || !activeFriendId || !friendDMConversationId) return;
+    if (action === "clear") {
+      if (!confirm("Clear this chat for both people? All messages in this conversation will be deleted permanently.")) return;
+      const { error } = await db.from("friend_messages").delete().eq("conversation_id", friendDMConversationId);
+      if (error) { showAppToast("Clear chat failed", error.message + " — Please run the Friend Chat Options SQL setup."); return; }
+      await loadFriendDirectMessages(friendDMConversationId);
+      showAppToast("Chat cleared", "Messages were removed from both chat screens.");
+      return;
+    }
+    if (action === "block") {
+      if (!confirm("Block this friend? They will be recorded as blocked from your account.")) return;
+      const { error } = await db.from("friend_blocks").upsert({ blocker_id: currentUser.id, blocked_id: activeFriendId }, { onConflict: "blocker_id,blocked_id" });
+      if (error) { showAppToast("Block failed", error.message + " — Please run the Friend Chat Options SQL setup."); return; }
+      showAppToast("Friend blocked", "This friend has been added to your block list.");
+      closeFriendsPanel();
+      return;
+    }
+    if (action === "report") {
+      const reason = prompt("Why are you reporting this person? (Spam, harassment, inappropriate content, or other)");
+      if (!reason || !reason.trim()) return;
+      const { error } = await db.from("friend_reports").insert({ reporter_id: currentUser.id, reported_id: activeFriendId, conversation_id: friendDMConversationId, reason: reason.trim().slice(0,1000) });
+      if (error) { showAppToast("Report failed", error.message + " — Please run the Friend Chat Options SQL setup."); return; }
+      showAppToast("Report submitted", "Thank you. Your report has been saved.");
+    }
+  });
+});
+$("friendDMThemePicker")?.querySelectorAll("[data-dm-theme]")?.forEach(button => {
+  button.addEventListener("click", () => {
+    applyFriendDMTheme(button.dataset.dmTheme);
+    toggleFriendDMThemePicker(false);
+    showAppToast("Chat theme changed", "This background theme is saved on this device for this conversation.");
+  });
+});
+document.addEventListener("click", event => {
+  if (!event.target.closest(".friend-dm-tools") && $("friendDMMoreMenu")) $("friendDMMoreMenu").hidden = true;
+  if (!event.target.closest("#friendDMThemePicker") && !event.target.closest("#friendDMThemeButton") && $("friendDMThemePicker")) $("friendDMThemePicker").hidden = true;
 });
 function escapeFriendName(value) {
   return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
