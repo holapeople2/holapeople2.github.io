@@ -630,3 +630,8 @@ body.dark-mode.welcome-mode .welcome-online strong{color:#e9f1ed}
 body.dark-mode.welcome-mode .welcome-points{color:#c5d4ce}
 body.dark-mode.welcome-mode .welcome-pill{background:#1c3a30;color:#62d5aa}
 @media(max-width:520px){body.welcome-mode .hero{padding:14px 0;justify-content:center}.welcome-panel{padding:27px 20px 23px;border-radius:22px}.welcome-logo{width:60px;height:60px}.welcome-kicker{margin-bottom:22px}.welcome-panel h2{font-size:31px}.welcome-start{height:58px}.welcome-points{gap:8px 10px;font-size:11px}}
+
+/* Landing page brand hierarchy requested: centered logo on top, site name, then headline */
+.welcome-logo{margin:0 auto 12px!important}
+.welcome-brand{text-align:center;margin-bottom:24px}
+.welcome-panel h2{margin-top:0!important}
