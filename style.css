@@ -648,3 +648,5 @@ body.dark-mode.welcome-mode .welcome-pill{background:#1c3a30;color:#62d5aa}
 /* Nickname field without the @ prefix; cleaner anonymous entry */
 .panel .nickname-field input{padding-left:14px!important}
 .nickname-symbol{display:none!important}
+
+.age-confirm{display:flex!important;align-items:center;gap:10px;margin:0 0 13px!important;color:#e9e6f5!important;font-size:12px!important;font-weight:600!important;cursor:pointer}.age-confirm input{width:17px;height:17px;flex:0 0 17px;margin:0;accent-color:var(--violet);cursor:pointer}.entry-submit:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
