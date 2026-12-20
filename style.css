@@ -399,3 +399,101 @@ body.dark-mode .friends-panel.dm-open .friend-dm-composer{background:#211e2d;bor
   body.chat-active .messages { min-height: 0; }
   .friends-panel.dm-open .friend-dm-messages { min-height: 0; }
 }
+
+
+/* Final mobile Stranger chat fit: keep Next, Photo, message and Send on one row */
+@media (max-width: 520px) {
+  body.chat-active .chat {
+    height: 100dvh;
+    max-height: 100dvh;
+    min-height: 0;
+  }
+  body.chat-active .chat-head {
+    flex: 0 0 auto;
+    align-items: center;
+    min-height: 58px;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  body.chat-active .chat-head > div:first-child {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  body.chat-active .chat-head > div:first-child strong {
+    display: inline-block;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  body.chat-active .chat-head > div:first-child small {
+    margin: 3px 0 0 12px;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+  body.chat-active .chat-head-actions {
+    flex: 0 0 auto;
+    max-width: 57%;
+    align-items: center;
+  }
+  body.chat-active .messages {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  body.chat-active .composer {
+    display: flex;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    gap: 5px;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+  }
+  body.chat-active .composer #next {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+  body.chat-active .composer .photo-button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 7px;
+    gap: 4px;
+    font-size: 10px;
+  }
+  body.chat-active .composer .photo-button svg {
+    width: 16px;
+    height: 16px;
+  }
+  body.chat-active .composer #message {
+    flex: 1 1 0 !important;
+    width: 1px !important;
+    min-width: 0 !important;
+    height: 40px;
+    padding: 0 8px;
+    font-size: 16px;
+  }
+  body.chat-active .composer button[type="submit"] {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 360px) {
+  body.chat-active .composer { gap: 4px; padding-left: 6px; padding-right: 6px; }
+  body.chat-active .composer #next { padding: 0 6px; font-size: 10px; }
+  body.chat-active .composer .photo-button { padding: 0 5px; }
+  body.chat-active .composer button[type="submit"] { padding: 0 7px; }
+  body.chat-active .chat-head-actions { max-width: 55%; }
+}
