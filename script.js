@@ -687,7 +687,7 @@ async function initialize() {
     $("partner").textContent = "Ready to chat";
 
     try { savedProfile = JSON.parse(localStorage.getItem(SAVED_PROFILE_KEY) || "null"); } catch (profileReadError) { savedProfile = null; }
-    if (savedProfile && savedProfile.nickname && Number(savedProfile.age) >= 18 && savedProfile.gender) {
+    if (savedProfile && savedProfile.nickname) {
       $("setup").hidden = true;
       $("welcomePanel").hidden = false;
       document.body.classList.add("welcome-mode");
@@ -750,22 +750,7 @@ async function initialize() {
 
 $("start").addEventListener("click", async () => {
   const nickname = $("nickname").value.trim();
-  const age = Number($("age").value);
-
   if (!nickname) return alert("Please enter a nickname.");
-
-  if (
-    !Number.isInteger(age) ||
-    age < 18 ||
-    age > 120 ||
-    !$("adult").checked
-  ) {
-    return alert("HOLA PEOPLE is for adults aged 18+ only.");
-  }
-
-  if (!$("gender").value) {
-    return alert("Please choose a gender option.");
-  }
 
   if (!currentUser) {
     return alert("Please wait for the connection to finish.");
@@ -784,7 +769,7 @@ $("start").addEventListener("click", async () => {
       return;
     }
   }
-  savedProfile = { nickname: profileName, age, gender: $("gender").value, saved_at: new Date().toISOString() };
+  savedProfile = { nickname: profileName, saved_at: new Date().toISOString() };
   try { localStorage.setItem(SAVED_PROFILE_KEY, JSON.stringify(savedProfile)); } catch (profileWriteError) { console.warn("Could not remember profile on this device:", profileWriteError); }
   $("setup").hidden = true;
   $("welcomePanel").hidden = false;
