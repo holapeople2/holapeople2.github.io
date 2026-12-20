@@ -1042,7 +1042,8 @@ async function openFriendDirectChat(friendId, friendName) {
   let { data: conversation, error } = await db.from("friend_conversations")
     .select("id").eq("user_a", pair.user_a).eq("user_b", pair.user_b).maybeSingle();
   if (error) {
-    showAppToast("Chat setup needed", "Please run the Direct Friend Chat SQL setup in Supabase.");
+    const detail = error.message || "Unknown Supabase error";
+    showAppToast("Direct chat database issue", detail + " — Required tables: public.friend_conversations and public.friend_messages. Check that their names match exactly and that the SQL was run in this website's connected Supabase project.");
     console.error("Direct conversation lookup failed:", error);
     return;
   }
