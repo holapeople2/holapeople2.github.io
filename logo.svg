@@ -1,4 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-<path d="M11 14.5A7.5 7.5 0 0 1 18.5 7h27A7.5 7.5 0 0 1 53 14.5v20a7.5 7.5 0 0 1-7.5 7.5H29l-11 9v-9h-.5A7.5 7.5 0 0 1 10 34.5v-20Z" stroke="#6658e8" stroke-width="4" stroke-linejoin="round"/>
-<circle cx="23" cy="24.5" r="3" fill="#6658e8"/><circle cx="32" cy="24.5" r="3" fill="#6658e8"/><circle cx="41" cy="24.5" r="3" fill="#6658e8"/>
+  <defs>
+    <linearGradient id="holaPink" x1="8" y1="10" x2="42" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF67C8"/><stop offset="1" stop-color="#E92D91"/>
+    </linearGradient>
+    <linearGradient id="holaViolet" x1="28" y1="12" x2="58" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A58BFF"/><stop offset="1" stop-color="#6245E8"/>
+    </linearGradient>
+  </defs>
+  <path d="M7 17.5A10.5 10.5 0 0 1 17.5 7h21A10.5 10.5 0 0 1 49 17.5v14A10.5 10.5 0 0 1 38.5 42H24L10 53V42h-2A10.5 10.5 0 0 1 7 31.5v-14Z" fill="url(#holaPink)" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/>
+  <path d="M24 25.5A10.5 10.5 0 0 1 34.5 15h18A10.5 10.5 0 0 1 63 25.5v14A10.5 10.5 0 0 1 52.5 50H44L33 59V50h-1A10.5 10.5 0 0 1 24 39.5v-14Z" fill="url(#holaViolet)" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/>
+  <g fill="#fff">
+    <circle cx="19" cy="25" r="2.8"/><circle cx="27" cy="25" r="2.8"/><circle cx="35" cy="25" r="2.8"/>
+    <circle cx="39" cy="34" r="2.7"/><circle cx="47" cy="34" r="2.7"/><circle cx="55" cy="34" r="2.7"/>
+  </g>
+  <path d="M31.8 11.5c-2.2-3.2-7.6-2.2-7.6 2 0 3.4 7.6 7.5 7.6 7.5s7.6-4.1 7.6-7.5c0-4.2-5.4-5.2-7.6-2Z" fill="#fff" fill-opacity=".92" transform="translate(0 0) scale(.68) translate(15 6)"/>
 </svg>
