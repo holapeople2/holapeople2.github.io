@@ -173,3 +173,52 @@ body.dark-mode.chat-active .messages::before{border-left-color:rgba(190,175,230,
 .chat-system-notice{width:100%;text-align:center;margin:12px auto;padding:7px 12px;font-size:13px;box-sizing:border-box}
 .stranger-left-notice{color:#e05252;opacity:.9;animation:strangerNoticeFade .35s ease both}
 @keyframes strangerNoticeFade{from{opacity:0;transform:translateY(4px)}to{opacity:.9;transform:translateY(0)}}
+
+
+/* HOLA PEOPLE premium Friends + Messenger direct chat */
+.friends-panel{width:min(520px,calc(100vw - 28px));max-height:min(78vh,760px);overflow:auto;padding:20px;border:1px solid #e6e3f4;border-radius:22px;background:linear-gradient(160deg,#fff 0%,#faf9ff 70%,#f5fbf8 100%);box-shadow:0 24px 70px #21184425;backdrop-filter:blur(16px)}
+.friends-panel-head{align-items:center;margin-bottom:15px;padding-bottom:14px;border-color:#e8e5f3}
+.friends-panel-head h2{font-size:21px;letter-spacing:-.5px}
+.friends-head-actions{display:flex;gap:8px;align-items:center}
+.friends-head-actions button{border:1px solid #e6e3f3;border-radius:11px;background:#f8f7ff;color:#5a51b7;padding:8px 11px;font-weight:750}
+.friends-section-title{display:flex;align-items:center;gap:8px;margin:18px 0 7px;font-size:11px;letter-spacing:1px;color:#77738d}
+.friends-section-title:first-child{margin-top:5px}
+.friend-row{padding:12px 11px;margin:7px 0;border:1px solid #eceaf5;border-radius:15px;background:#fff;box-shadow:0 3px 12px #21184406;transition:transform .18s,border-color .18s,box-shadow .18s}
+.friend-row:hover{transform:translateY(-1px);border-color:#d9d3fa;box-shadow:0 8px 20px #2118440b}
+.friend-row>div:first-child{min-width:0}
+.friend-name{font-size:13px;letter-spacing:.1px}
+.friend-status{font-size:11px}
+.friend-actions button,.friend-row .friend-chat-button{border-radius:10px;min-height:32px;padding:7px 11px;font-weight:750}
+.friend-actions .accept-friend{background:linear-gradient(135deg,#25a873,#16885d);color:white;box-shadow:0 4px 10px #16885d22}
+.friend-actions .decline-friend{background:#fff3f5;color:#bd4b60;border:1px solid #f7dfe5}
+.friend-chat-button{border:1px solid #d8d1ff!important;background:linear-gradient(135deg,#7768f3,#5c4bd5)!important;color:#fff!important;box-shadow:0 4px 12px #6658e82b}
+.friend-dm-view{display:flex;flex-direction:column;gap:12px;min-height:320px}
+.friend-dm-view[hidden]{display:none!important}
+.friend-dm-head{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid #e9e5f6;border-radius:15px;background:#fff}
+.friend-dm-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#7768f3,#5c4bd5);color:white;font-size:20px;box-shadow:0 5px 13px #6658e82b}
+.friend-dm-head strong{display:block;font-size:14px}
+.friend-dm-head small{display:block;color:#8b87a1;font-size:11px;margin-top:3px}
+.friend-dm-messages{display:flex;flex-direction:column;gap:9px;min-height:220px;max-height:46vh;overflow:auto;padding:12px;border:1px solid #ebe8f5;border-radius:16px;background:linear-gradient(180deg,#faf9ff,#f6fbf8)}
+.friend-dm-message{max-width:82%;width:fit-content;padding:10px 12px;border-radius:14px 14px 14px 5px;background:#fff;border:1px solid #e9e6f2;color:#333148;box-shadow:0 2px 8px #20183b08;overflow-wrap:anywhere;font-size:13px;line-height:1.45}
+.friend-dm-message.mine{align-self:flex-end;border-color:#d8d0ff;background:linear-gradient(135deg,#7768f3,#5c4bd5);color:#fff;border-radius:14px 14px 5px 14px}
+.friend-dm-message time{display:block;margin-top:4px;font-size:9px;opacity:.65;text-align:right}
+.friend-dm-composer{display:flex;gap:8px;padding:7px;border:1px solid #e5e1f2;border-radius:14px;background:#fff;box-shadow:0 5px 16px #21184408}
+.friend-dm-composer input{flex:1;min-width:0;border:0!important;outline:0!important;background:transparent!important;padding:10px 9px;color:inherit;font-size:13px}
+.friend-dm-composer button{border-radius:11px;padding:0 16px;background:linear-gradient(135deg,#7768f3,#5c4bd5);color:white;font-weight:800;box-shadow:0 4px 12px #6658e82b}
+.app-toast{position:fixed;z-index:3200;top:18px;left:50%;display:flex;align-items:center;gap:12px;width:min(400px,calc(100vw - 28px));padding:14px 15px;border:1px solid #e2dcff;border-radius:17px;background:linear-gradient(145deg,#fff,#faf9ff);color:#29243f;box-shadow:0 16px 46px #2118442b;opacity:0;transform:translate(-50%,-14px);transition:opacity .22s,transform .22s}
+.app-toast[hidden]{display:none!important}.app-toast.toast-visible{opacity:1;transform:translate(-50%,0)}
+.app-toast-mark{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#7768f3,#5c4bd5);color:white;font-size:20px}
+.app-toast>div{flex:1;min-width:0}.app-toast strong{font-size:13px;font-weight:850}.app-toast p{margin:3px 0 0;font-size:12px;color:#77718e;overflow-wrap:anywhere}
+.app-toast>button{align-self:flex-start;padding:1px 6px;background:transparent;color:#88829f;font-size:22px}
+body.dark-mode .friends-panel{background:linear-gradient(160deg,#211e2d,#252033 70%,#1e2a26);border-color:#403850;color:#f4f1ff;box-shadow:0 24px 70px #0008}
+body.dark-mode .friends-panel-head,body.dark-mode .friend-row,body.dark-mode .friend-dm-head,body.dark-mode .friend-dm-composer{border-color:#403850}
+body.dark-mode .friend-row,body.dark-mode .friend-dm-head,body.dark-mode .friend-dm-composer{background:#292538}
+body.dark-mode .friends-head-actions button{background:#302b40;border-color:#49415d;color:#eee8ff}
+body.dark-mode .friend-row .friend-chat-button{background:linear-gradient(135deg,#7464ed,#5141c5)!important}
+body.dark-mode .friend-dm-messages{background:linear-gradient(180deg,#191624,#1e2824);border-color:#403850}
+body.dark-mode .friend-dm-message{background:#302b40;border-color:#49415d;color:#eee8ff}
+body.dark-mode .friend-dm-message.mine{background:linear-gradient(135deg,#7464ed,#5141c5);color:#fff}
+body.dark-mode .friend-dm-composer input{color:#f4f1ff}
+body.dark-mode .app-toast{background:linear-gradient(145deg,#242033,#2b253b);border-color:#514766;color:#f4f1ff;box-shadow:0 16px 46px #0008}
+body.dark-mode .app-toast p{color:#b8b1ca}
+@media(max-width:520px){.friends-panel{padding:15px;border-radius:18px}.friend-row{padding:10px 8px}.friend-actions{gap:5px}.friend-actions button,.friend-row .friend-chat-button{padding:6px 8px;font-size:11px}.friend-dm-messages{max-height:42vh}.app-toast{top:12px}}
