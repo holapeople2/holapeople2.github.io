@@ -18,9 +18,13 @@
       <h1>Talk freely.<br><span>Stay anonymous.</span></h1>
       <p>Text, photos, and friend requests — meet someone new.</p>
       <div class="panel" id="setup">
-        <label for="nickname">Your nickname</label><input id="nickname" maxlength="24" placeholder="What should we call you?">
-        <button id="start" class="primary">Continue <span>→</span></button>
-        <p class="fine">Choose a nickname for your private chats. Your browser will remember it on this device.</p>
+        <div class="entry-card-top"><div class="entry-icon">✦</div><div><span class="entry-kicker">YOUR SPACE, YOUR IDENTITY</span><h2>Come say hello.</h2><p>Pick a nickname and jump into a conversation.</p></div></div>
+        <label for="nickname">Choose your nickname</label><div class="nickname-field"><span class="nickname-symbol">@</span><input id="nickname" maxlength="24" placeholder="e.g. Moonlight" autocomplete="nickname"></div>
+        <div class="nickname-hint"><span>✧</span> This name will appear in your private friend chats.</div>
+        <button id="start" class="primary entry-submit">Continue to HOLA PEOPLE <span>→</span></button>
+        <div class="entry-benefits"><div><span class="benefit-icon">⌁</span><strong>No signup</strong></div><div><span class="benefit-icon">♢</span><strong>No personal info</strong></div><div><span class="benefit-icon">♡</span><strong>No hassle</strong></div></div>
+        <div class="entry-safety"><span>🔒</span><p><strong>Keep it private.</strong> No real name or personal details needed. Adults 18+ only.</p></div>
+        <p class="fine">Your nickname is saved on this device, so you can return without setting it again.</p>
       </div>
       <div class="welcome-panel" id="welcomePanel" hidden>
         <img src="logo.svg" class="welcome-logo" alt="HOLA PEOPLE logo">
