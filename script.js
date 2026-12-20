@@ -946,7 +946,7 @@ function showFriendListView() {
   if ($("friendsContent")) $("friendsContent").hidden = false;
   if ($("friendDMView")) $("friendDMView").hidden = true;
   if ($("friendDMBack")) $("friendDMBack").hidden = true;
-  if ($("friendsPanelTitle")) $("friendsPanelTitle").textContent = "My Friends";
+  if ($("friendsPanelTitle")) $("friendsPanelTitle").textContent = "Friends & Chats";
 }
 
 function closeFriendsPanel() {
@@ -982,30 +982,34 @@ async function loadFriends() {
   const friends = rows.filter(r => r.status === "accepted");
 
   const section = (title, items, type) => {
-    let out = '<div class="friends-section-title">' + title + '</div>';
-    if (!items.length) return out + '<p class="friends-empty">' + (type === "friends" ? "Your accepted friends will appear here." : "Nothing here yet.") + '</p>';
+    const sectionClass = type === "incoming" ? "friend-section incoming-section" : type === "outgoing" ? "friend-section sent-section" : "friend-section accepted-section";
+    let out = '<section class="' + sectionClass + '"><div class="friends-section-title"><span>' + title + '</span><span class="section-count">' + items.length + '</span></div><div class="friend-section-content">';
+    if (!items.length) {
+      out += '<p class="friends-empty">' + (type === "friends" ? "Your accepted friends will appear here. Add friends while chatting with strangers." : type === "incoming" ? "No new friend requests." : "No sent requests waiting.") + '</p></div></section>';
+      return out;
+    }
     items.forEach(r => {
       const other = r.sender_id === currentUser.id ? r.recipient_id : r.sender_id;
       const rawName = names[other] || "HOLA member";
       const name = escapeFriendName(rawName);
       let actions = "";
       if (type === "incoming") {
-        actions = '<div class="friend-actions"><button class="accept-friend" data-friend-action="accepted" data-id="' + r.id + '">✓ Accept</button><button class="decline-friend" data-friend-action="declined" data-id="' + r.id + '">Cancel</button></div>';
+        actions = '<div class="friend-actions"><button class="accept-friend" data-friend-action="accepted" data-id="' + r.id + '">✓ Accept</button><button class="decline-friend" data-friend-action="declined" data-id="' + r.id + '">Decline</button></div>';
       } else if (type === "outgoing") {
-        actions = '<span class="friend-status">Request sent · Waiting</span>';
+        actions = '<span class="request-status-pill"><i></i> Sent · Waiting</span>';
       } else {
-        actions = '<div class="friend-actions"><button class="friend-chat-button" data-friend-chat="' + other + '" data-friend-name="' + name + '">Message ↗</button></div>';
+        actions = '<div class="friend-actions"><button class="friend-chat-button" data-friend-chat="' + other + '" data-friend-name="' + name + '">Open chat <span>↗</span></button></div>';
       }
-      const sub = type === "friends" ? "Connected · Message anytime" : type === "incoming" ? "Sent you a friend request" : "Waiting for their response";
-      out += '<div class="friend-row"><div><div class="friend-name">' + name + '</div><div class="friend-status">' + sub + '</div></div>' + actions + '</div>';
+      const sub = type === "friends" ? "Friend · Private messaging" : type === "incoming" ? "Wants to connect with you" : "Waiting for their response";
+      out += '<div class="friend-row"><div class="friend-person"><div class="friend-avatar">' + name.charAt(0).toUpperCase() + '</div><div class="friend-person-details"><div class="friend-name">' + name + '</div><div class="friend-status">' + sub + '</div></div></div>' + actions + '</div>';
     });
-    return out;
+    return out + '</div></section>';
   };
 
   friendsContent.innerHTML =
-    section("Friend Requests · " + incoming.length, incoming, "incoming") +
+    section("Friend Requests", incoming, "incoming") +
     section("Sent Requests", outgoing, "outgoing") +
-    section("My Friends · " + friends.length, friends, "friends");
+    section("Friends & Chats", friends, "friends");
 
   friendsContent.querySelectorAll("[data-friend-action]").forEach(button => {
     button.addEventListener("click", async () => {
