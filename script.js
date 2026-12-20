@@ -884,7 +884,8 @@ async function handleIncomingFriendRequest(request) {
 
 function setupFriendRequestNotifications() {
   if (!db || !currentUser || friendRequestChannel) return;
-  setupFriendDMNotifications();\n  friendRequestChannel = db.channel("friend-requests-" + currentUser.id)
+  setupFriendDMNotifications();
+  friendRequestChannel = db.channel("friend-requests-" + currentUser.id)
     .on("postgres_changes", {
       event: "INSERT",
       schema: "public",
@@ -955,7 +956,8 @@ function setupFriendDMNotifications() {
       if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") console.error("Friend DM notifications connection:", status);
     });
 }
-\n// FRIEND REQUESTS AND FRIEND LIST
+
+// FRIEND REQUESTS AND FRIEND LIST
 const friendsPanel = $("friendsPanel");
 const friendsContent = $("friendsContent");
 
@@ -1086,7 +1088,8 @@ async function loadFriends() {
     });
   });
 
-  updateFriendDMUnreadBadge();\n  friendsContent.querySelectorAll("[data-friend-chat]").forEach(button => {
+  updateFriendDMUnreadBadge();
+  friendsContent.querySelectorAll("[data-friend-chat]").forEach(button => {
     button.addEventListener("click", () => openFriendDirectChat(button.dataset.friendChat, button.dataset.friendName));
   });
 }
