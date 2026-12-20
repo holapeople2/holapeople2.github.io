@@ -1041,6 +1041,20 @@ async function loadFriends() {
   const outgoing = rows.filter(r => r.sender_id === currentUser.id && r.status === "pending");
   const friends = rows.filter(r => r.status === "accepted");
 
+  const friendUnreadByUser = {};
+  if (friends.length) {
+    const { data: conversations, error: conversationsError } = await db.from("friend_conversations")
+      .select("id,user_a,user_b")
+      .or(`user_a.eq.${currentUser.id},user_b.eq.${currentUser.id}`);
+    if (!conversationsError) {
+      const unreadCounts = getFriendDMUnread();
+      (conversations || []).forEach(conversation => {
+        const otherUserId = conversation.user_a === currentUser.id ? conversation.user_b : conversation.user_a;
+        friendUnreadByUser[otherUserId] = Number(unreadCounts[conversation.id]) || 0;
+      });
+    } else console.error("Could not load friend conversation unread counts:", conversationsError);
+  }
+
   const section = (title, items, type) => {
     const sectionClass = type === "incoming" ? "friend-section incoming-section" : type === "outgoing" ? "friend-section sent-section" : "friend-section accepted-section";
     let out = '<section class="' + sectionClass + '"><div class="friends-section-title"><span>' + title + '</span><span class="section-count">' + items.length + '</span></div><div class="friend-section-content">';
@@ -1052,6 +1066,8 @@ async function loadFriends() {
       const other = r.sender_id === currentUser.id ? r.recipient_id : r.sender_id;
       const rawName = names[other] || "HOLA member";
       const name = escapeFriendName(rawName);
+      const unreadCount = type === "friends" ? (friendUnreadByUser[other] || 0) : 0;
+      const unreadBadge = unreadCount > 0 ? '<span class="friend-row-unread-badge" aria-label="' + unreadCount + ' unread messages">' + unreadCount + '</span>' : "";
       let actions = "";
       if (type === "incoming") {
         actions = '<div class="friend-actions"><button class="accept-friend" data-friend-action="accepted" data-id="' + r.id + '">✓ Accept</button><button class="decline-friend" data-friend-action="declined" data-id="' + r.id + '">Decline</button></div>';
@@ -1061,7 +1077,7 @@ async function loadFriends() {
         actions = '<div class="friend-actions"><button class="friend-chat-button" data-friend-chat="' + other + '" data-friend-name="' + name + '">Open chat <span>↗</span></button></div>';
       }
       const sub = type === "friends" ? "Friend · Private messaging" : type === "incoming" ? "Wants to connect with you" : "Waiting for their response";
-      out += '<div class="friend-row"><div class="friend-person"><div class="friend-avatar">' + name.charAt(0).toUpperCase() + '</div><div class="friend-person-details"><div class="friend-name">' + name + '</div><div class="friend-status">' + sub + '</div></div></div>' + actions + '</div>';
+      out += '<div class="friend-row"><div class="friend-person"><div class="friend-avatar">' + name.charAt(0).toUpperCase() + '</div><div class="friend-person-details"><div class="friend-name">' + name + unreadBadge + '</div><div class="friend-status">' + sub + '</div></div></div>' + actions + '</div>';
     });
     return out + '</div></section>';
   };
