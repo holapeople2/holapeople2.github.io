@@ -592,7 +592,9 @@ async function endChat() {
   document.body.classList.remove("chat-active");
   document.body.classList.remove("chat-active");
   $("chat").hidden = true;
-  $("setup").hidden = false;
+  $("setup").hidden = !(!savedProfile);
+  $("welcomePanel").hidden = Boolean(!savedProfile);
+  document.body.classList.toggle("welcome-mode", Boolean(savedProfile));
   clearMessages();
 }
 
@@ -682,6 +684,19 @@ async function initialize() {
     $("start").disabled = false;
     $("partner").textContent = "Ready to chat";
 
+    try { savedProfile = JSON.parse(localStorage.getItem(SAVED_PROFILE_KEY) || "null"); } catch (profileReadError) { savedProfile = null; }
+    if (savedProfile && savedProfile.nickname && Number(savedProfile.age) >= 18 && savedProfile.gender) {
+      $("setup").hidden = true;
+      $("welcomePanel").hidden = false;
+      document.body.classList.add("welcome-mode");
+      const welcomeCounter = $("welcomeOnlineCount");
+      if (welcomeCounter) welcomeCounter.textContent = $("onlineCount").textContent || "0";
+    } else {
+      $("setup").hidden = false;
+      $("welcomePanel").hidden = true;
+      document.body.classList.remove("welcome-mode");
+    }
+
     // Restore the exact active conversation saved in this browser first.
     // Fall back to finding the latest active conversation for this user.
     let restoreChatId = null;
@@ -766,6 +781,23 @@ $("start").addEventListener("click", async () => {
       alert("Could not save your nickname: " + profileError.message);
       return;
     }
+  }
+  savedProfile = { nickname: profileName, age, gender: $("gender").value, saved_at: new Date().toISOString() };
+  try { localStorage.setItem(SAVED_PROFILE_KEY, JSON.stringify(savedProfile)); } catch (profileWriteError) { console.warn("Could not remember profile on this device:", profileWriteError); }
+  $("setup").hidden = true;
+  $("welcomePanel").hidden = false;
+  document.body.classList.add("welcome-mode");
+  const welcomeCounter = $("welcomeOnlineCount");
+  if (welcomeCounter) welcomeCounter.textContent = $("onlineCount").textContent || "0";
+});
+
+$("welcomeStart")?.addEventListener("click", async () => {
+  if (!currentUser) return alert("Please wait for the connection to finish.");
+  if (!savedProfile) {
+    $("welcomePanel").hidden = true;
+    $("setup").hidden = false;
+    document.body.classList.remove("welcome-mode");
+    return;
   }
   await startMatching();
 });
