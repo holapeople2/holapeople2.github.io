@@ -650,3 +650,9 @@ body.dark-mode.welcome-mode .welcome-pill{background:#1c3a30;color:#62d5aa}
 .nickname-symbol{display:none!important}
 
 .age-confirm{display:flex!important;align-items:center;gap:10px;margin:0 0 13px!important;color:#e9e6f5!important;font-size:12px!important;font-weight:600!important;cursor:pointer}.age-confirm input{width:17px;height:17px;flex:0 0 17px;margin:0;accent-color:var(--violet);cursor:pointer}.entry-submit:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+
+/* Homepage setup card: slightly larger with breathing room after Continue */
+#setup.panel{max-width:470px;padding:29px 27px 27px}
+#setup .entry-submit{margin-bottom:13px}
+#setup .entry-safety{margin-top:2px}
+@media(max-width:520px){#setup.panel{max-width:100%;padding:24px 20px 23px}#setup .entry-submit{margin-bottom:12px}}
