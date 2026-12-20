@@ -345,7 +345,25 @@ async function openChat(chatId) {
     partnerUserId = conversation.user_a === currentUser.id ? conversation.user_b : conversation.user_a;
   }
   const addFriendButton = $("addFriend");
-  if (addFriendButton) addFriendButton.disabled = !partnerUserId;
+  if (addFriendButton) {
+    addFriendButton.disabled = !partnerUserId;
+    addFriendButton.textContent = "＋ Add Friend";
+    if (partnerUserId) {
+      const { data: friendRows, error: friendStatusError } = await db.from("friend_requests")
+        .select("status,sender_id,recipient_id")
+        .or(`and(sender_id.eq.${currentUser.id},recipient_id.eq.${partnerUserId}),and(sender_id.eq.${partnerUserId},recipient_id.eq.${currentUser.id})`);
+      if (!friendStatusError) {
+        const friendStatus = (friendRows || []).find(row => row.status === "accepted" || row.status === "pending");
+        if (friendStatus?.status === "accepted") {
+          addFriendButton.textContent = "✓ Friends";
+          addFriendButton.disabled = true;
+        } else if (friendStatus?.status === "pending") {
+          addFriendButton.textContent = friendStatus.sender_id === currentUser.id ? "✓ Request Sent" : "↗ Request Received";
+          addFriendButton.disabled = true;
+        }
+      }
+    }
+  }
 
   const { data, error } = await db
     .from("messages")
