@@ -887,17 +887,66 @@ function closeFriendsPanel() {
   if (friendsPanel) friendsPanel.hidden = true;
 }
 
+let friendDMConversationId = null;
+let friendDMChannel = null;
+let activeFriendId = null;
+let activeFriendName = "Friend";
+
+function closeFriendDMChannel() {
+  if (friendDMChannel && db) {
+    db.removeChannel(friendDMChannel);
+    friendDMChannel = null;
+  }
+}
+
+function showAppToast(title, message) {
+  const toast = $("appToast");
+  if (!toast) return;
+  $("appToastTitle").textContent = title;
+  $("appToastText").textContent = message;
+  toast.hidden = false;
+  toast.classList.remove("toast-visible");
+  requestAnimationFrame(() => toast.classList.add("toast-visible"));
+  clearTimeout(appToastTimer);
+  appToastTimer = setTimeout(() => {
+    toast.classList.remove("toast-visible");
+    setTimeout(() => { toast.hidden = true; }, 240);
+  }, 4800);
+}
+let appToastTimer = null;
+$("appToastClose")?.addEventListener("click", () => {
+  const toast = $("appToast");
+  toast.classList.remove("toast-visible");
+  setTimeout(() => { toast.hidden = true; }, 240);
+});
+
+function showFriendListView() {
+  closeFriendDMChannel();
+  friendDMConversationId = null;
+  activeFriendId = null;
+  if ($("friendsContent")) $("friendsContent").hidden = false;
+  if ($("friendDMView")) $("friendDMView").hidden = true;
+  if ($("friendDMBack")) $("friendDMBack").hidden = true;
+  if ($("friendsPanelTitle")) $("friendsPanelTitle").textContent = "My Friends";
+}
+
+function closeFriendsPanel() {
+  showFriendListView();
+  if (friendsPanel) friendsPanel.hidden = true;
+}
+
 async function loadFriends() {
   if (!currentUser || !friendsContent) return;
-  friendsContent.innerHTML = '<p class="friends-loading">Loading friends...</p>';
+  friendsContent.innerHTML = '<p class="friends-loading">Loading your friends…</p>';
   const { data: requests, error } = await db.from("friend_requests")
     .select("id,sender_id,recipient_id,status,created_at")
     .or(`sender_id.eq.${currentUser.id},recipient_id.eq.${currentUser.id}`)
     .order("created_at", { ascending: false });
 
   if (error) {
-    friendsContent.innerHTML = '<p class="friends-empty">Friend feature setup is not complete yet. Please try again later.</p>';
+    friendsContent.innerHTML = '<p class="friends-empty">Friend setup is not ready. Please try again.</p>';
     console.error("Friend list load failed:", error);
+    showAppToast("Friends unavailable", "Could not load your friend list right now.");
     return;
   }
 
@@ -915,39 +964,147 @@ async function loadFriends() {
 
   const section = (title, items, type) => {
     let out = '<div class="friends-section-title">' + title + '</div>';
-    if (!items.length) return out + '<p class="friends-empty">Nothing here yet.</p>';
+    if (!items.length) return out + '<p class="friends-empty">' + (type === "friends" ? "Your accepted friends will appear here." : "Nothing here yet.") + '</p>';
     items.forEach(r => {
       const other = r.sender_id === currentUser.id ? r.recipient_id : r.sender_id;
-      const name = escapeFriendName(names[other] || "HOLA member");
-      let actions = '';
-      if (type === 'incoming') actions = '<div class="friend-actions"><button class="accept-friend" data-friend-action="accepted" data-id="' + r.id + '">Accept</button><button class="decline-friend" data-friend-action="declined" data-id="' + r.id + '">Decline</button></div>';
-      if (type === 'outgoing') actions = '<span class="friend-status">Request sent</span>';
-      out += '<div class="friend-row"><div><div class="friend-name">' + name + '</div><div class="friend-status">' + (type === 'friends' ? 'Friend' : type === 'incoming' ? 'Wants to be your friend' : 'Waiting for response') + '</div></div>' + actions + '</div>';
+      const rawName = names[other] || "HOLA member";
+      const name = escapeFriendName(rawName);
+      let actions = "";
+      if (type === "incoming") {
+        actions = '<div class="friend-actions"><button class="accept-friend" data-friend-action="accepted" data-id="' + r.id + '">✓ Accept</button><button class="decline-friend" data-friend-action="declined" data-id="' + r.id + '">Cancel</button></div>';
+      } else if (type === "outgoing") {
+        actions = '<span class="friend-status">Request sent · Waiting</span>';
+      } else {
+        actions = '<div class="friend-actions"><button class="friend-chat-button" data-friend-chat="' + other + '" data-friend-name="' + name + '">Message ↗</button></div>';
+      }
+      const sub = type === "friends" ? "Connected · Message anytime" : type === "incoming" ? "Sent you a friend request" : "Waiting for their response";
+      out += '<div class="friend-row"><div><div class="friend-name">' + name + '</div><div class="friend-status">' + sub + '</div></div>' + actions + '</div>';
     });
     return out;
   };
 
   friendsContent.innerHTML =
-    section("Friend Requests", incoming, "incoming") +
+    section("Friend Requests · " + incoming.length, incoming, "incoming") +
     section("Sent Requests", outgoing, "outgoing") +
-    section("My Friends", friends, "friends");
+    section("My Friends · " + friends.length, friends, "friends");
 
   friendsContent.querySelectorAll("[data-friend-action]").forEach(button => {
     button.addEventListener("click", async () => {
       button.disabled = true;
+      const status = button.dataset.friendAction;
       const { error: updateError } = await db.from("friend_requests")
-        .update({ status: button.dataset.friendAction, updated_at: new Date().toISOString() })
+        .update({ status, updated_at: new Date().toISOString() })
         .eq("id", button.dataset.id);
       if (updateError) {
-        alert("Could not update request: " + updateError.message);
+        showAppToast("Could not update request", updateError.message);
         button.disabled = false;
         return;
       }
+      showAppToast(status === "accepted" ? "Friend added" : "Request cancelled", status === "accepted" ? "You can now message each other anytime." : "The friend request has been declined.");
       await loadFriends();
     });
   });
+
+  friendsContent.querySelectorAll("[data-friend-chat]").forEach(button => {
+    button.addEventListener("click", () => openFriendDirectChat(button.dataset.friendChat, button.dataset.friendName));
+  });
 }
 
+async function openFriendDirectChat(friendId, friendName) {
+  if (!currentUser || !friendId) return;
+  activeFriendId = friendId;
+  activeFriendName = friendName || "Friend";
+  const ids = [currentUser.id, friendId].sort();
+  const pair = { user_a: ids[0], user_b: ids[1] };
+  let { data: conversation, error } = await db.from("friend_conversations")
+    .select("id").eq("user_a", pair.user_a).eq("user_b", pair.user_b).maybeSingle();
+  if (error) {
+    showAppToast("Chat setup needed", "Please run the Direct Friend Chat SQL setup in Supabase.");
+    console.error("Direct conversation lookup failed:", error);
+    return;
+  }
+  if (!conversation) {
+    const created = await db.from("friend_conversations").insert(pair).select("id").single();
+    if (created.error) {
+      // A second tab may have created the pair in the meantime; re-read it.
+      const retry = await db.from("friend_conversations").select("id")
+        .eq("user_a", pair.user_a).eq("user_b", pair.user_b).maybeSingle();
+      if (retry.error || !retry.data) {
+        showAppToast("Could not open chat", created.error.message);
+        console.error("Direct conversation create failed:", created.error);
+        return;
+      }
+      conversation = retry.data;
+    } else conversation = created.data;
+  }
+
+  friendDMConversationId = conversation.id;
+  if ($("friendsContent")) $("friendsContent").hidden = true;
+  $("friendDMView").hidden = false;
+  $("friendDMBack").hidden = false;
+  $("friendsPanelTitle").textContent = "Messages";
+  $("friendDMName").textContent = activeFriendName;
+  await loadFriendDirectMessages(friendDMConversationId);
+  closeFriendDMChannel();
+  friendDMChannel = db.channel("friend-dm-" + friendDMConversationId)
+    .on("postgres_changes", {
+      event: "*", schema: "public", table: "friend_messages",
+      filter: "conversation_id=eq." + friendDMConversationId
+    }, () => loadFriendDirectMessages(friendDMConversationId))
+    .subscribe(status => {
+      if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") console.error("Friend DM realtime:", status);
+    });
+  $("friendDMInput").focus();
+}
+
+async function loadFriendDirectMessages(conversationId) {
+  if (!conversationId || friendDMConversationId !== conversationId) return;
+  const box = $("friendDMMessages");
+  const { data, error } = await db.from("friend_messages").select("id,sender_id,body,created_at")
+    .eq("conversation_id", conversationId).order("created_at", { ascending: true });
+  if (error) {
+    box.innerHTML = '<p class="friends-empty">Could not load messages. Check the Supabase Direct Chat SQL setup.</p>';
+    console.error("Friend DM load failed:", error);
+    return;
+  }
+  box.innerHTML = "";
+  if (!data || !data.length) {
+    box.innerHTML = '<p class="friends-empty">You are friends now. Say hello 👋</p>';
+    return;
+  }
+  data.forEach(msg => {
+    const bubble = document.createElement("div");
+    bubble.className = "friend-dm-message" + (msg.sender_id === currentUser.id ? " mine" : "");
+    const body = document.createElement("span");
+    body.textContent = msg.body;
+    bubble.appendChild(body);
+    const time = document.createElement("time");
+    time.textContent = new Date(msg.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    bubble.appendChild(time);
+    box.appendChild(bubble);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+$("friendDMBack")?.addEventListener("click", async () => {
+  showFriendListView();
+  await loadFriends();
+});
+$("friendDMForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const input = $("friendDMInput");
+  const body = input.value.trim();
+  if (!body || !friendDMConversationId || !currentUser) return;
+  const { error } = await db.from("friend_messages").insert({
+    conversation_id: friendDMConversationId, sender_id: currentUser.id, body
+  });
+  if (error) {
+    showAppToast("Message not sent", error.message);
+    return;
+  }
+  input.value = "";
+  await loadFriendDirectMessages(friendDMConversationId);
+});
 function escapeFriendName(value) {
   return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
