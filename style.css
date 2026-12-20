@@ -330,3 +330,72 @@ body.dark-mode .friends-panel.dm-open .friend-dm-composer{background:#211e2d;bor
 
 /* Red unread counter next to each friend name in the chats sidebar */
 .friend-row-unread-badge{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;margin-left:7px;padding:0 5px;border-radius:999px;background:#e52f55;color:#fff;font-size:10px;font-weight:900;line-height:1;box-shadow:0 2px 7px #e52f5538;vertical-align:middle}
+
+
+/* Mobile-first usability pass: compact headers, stable composer and full-screen friend DM */
+@media (max-width: 520px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { min-width: 0; }
+  .topbar { height: auto; min-height: 64px; padding: 10px 12px; gap: 8px; }
+  .brand { font-size: clamp(18px, 5vw, 24px); gap: 6px; letter-spacing: .4px; }
+  .brand-logo { width: 32px; height: 32px; }
+  .header-tools { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .live-count { font-size: 10px; }
+  .theme-toggle { padding: 7px 9px; font-size: 10px; }
+  .shell { width: 100%; max-width: 100%; margin: 8px auto 0; padding: 0 12px; }
+  .eyebrow { margin: 8px 0 12px; padding: 7px 10px; font-size: 10px; }
+  h1 { font-size: clamp(32px, 9vw, 45px); letter-spacing: -1.4px; line-height: 1.08; }
+  .hero > p { margin: 12px 0 18px; font-size: 13px; line-height: 1.5; }
+  .panel { width: 100%; max-width: 430px; padding: 18px 16px; border-radius: 18px; transform: none; }
+  .panel:hover { transform: none; }
+  .panel input:not([type=checkbox]), .panel select { height: 46px; font-size: 16px; }
+  .chat { width: 100%; max-width: 100%; border-radius: 16px; }
+  .chat-head { gap: 8px; padding: 12px; align-items: flex-start; }
+  .chat-head > div:first-child { min-width: 0; flex: 1 1 auto; }
+  .chat-head > div:first-child strong { overflow-wrap: anywhere; }
+  .chat-head small { margin-left: 14px; line-height: 1.35; }
+  .chat-head-actions { flex: 0 1 auto; max-width: 58%; justify-content: flex-end; gap: 5px; }
+  .chat-head-actions button { min-height: 34px; padding: 7px 8px; font-size: 10px; white-space: normal; }
+  .chat-menu-wrap { position: relative; }
+  body.chat-active .chat-head { padding: 10px 10px; }
+  body.chat-active .chat-head-actions { max-width: 62%; }
+  body.chat-active .messages { padding: 12px; }
+  body.chat-active .composer { display: flex; flex-wrap: wrap; gap: 7px; padding: 9px 9px calc(9px + env(safe-area-inset-bottom)); }
+  body.chat-active .composer #next { flex: 0 0 auto; min-height: 40px; padding: 0 12px; }
+  body.chat-active .composer .photo-button { flex: 0 0 auto; min-width: 68px; min-height: 40px; }
+  body.chat-active .composer #message { flex: 1 1 60%; min-width: 0; width: 0; height: 44px; font-size: 16px; }
+  body.chat-active .composer button[type=submit] { flex: 0 0 auto; min-width: 58px; height: 44px; padding: 0 12px; }
+  body.chat-active .typing-indicator { padding: 7px 12px; }
+  .friends-panel.dm-open { display: grid!important; grid-template-columns: minmax(0,1fr)!important; grid-template-rows: auto minmax(0,1fr)!important; }
+  .friends-panel.dm-open .friends-panel-head { grid-column: 1!important; grid-row: 1!important; padding: 10px 10px!important; gap: 6px; }
+  .friends-panel.dm-open .friends-panel-head h2 { font-size: 14px!important; min-width: 0; }
+  .friends-panel.dm-open .friends-head-actions { gap: 5px; }
+  .friends-panel.dm-open .friends-head-actions button { min-height: 34px; padding: 7px 9px!important; font-size: 11px!important; }
+  .friends-panel.dm-open .friends-return-stranger { display: none!important; }
+  .friends-panel.dm-open #friendsContent { display: none!important; }
+  .friends-panel.dm-open #friendDMView { grid-column: 1!important; grid-row: 2!important; display: flex!important; min-width: 0; min-height: 0; height: 100%; }
+  .friends-panel.dm-open #friendDMView[hidden] { display: none!important; }
+  .friends-panel.dm-open .friend-dm-head { padding: 10px 12px!important; }
+  .friends-panel.dm-open .friend-dm-head strong { font-size: 14px!important; }
+  .friends-panel.dm-open .friend-dm-head small { font-size: 11px!important; }
+  .friends-panel.dm-open .friend-dm-messages { padding: 12px!important; }
+  .friends-panel.dm-open .friend-dm-composer { padding: 8px 9px calc(8px + env(safe-area-inset-bottom))!important; gap: 7px; }
+  .friends-panel.dm-open .friend-dm-composer input { min-width: 0; font-size: 16px!important; padding: 10px 7px!important; }
+  .friends-panel.dm-open .friend-dm-composer button { min-height: 42px!important; padding: 0 14px!important; font-size: 12px!important; }
+}
+@media (max-width: 360px) {
+  .topbar { align-items: flex-start; }
+  .brand span { font-size: 17px; }
+  .header-tools { max-width: 48%; }
+  .live-count { display: none; }
+  .chat-head-actions { max-width: 60%; }
+  .chat-head-actions #chatFriends { font-size: 9px; padding: 6px; }
+  .chat-head-actions #addFriend { font-size: 9px; padding: 6px; }
+  body.chat-active .composer #next { padding: 0 9px; }
+  body.chat-active .composer .photo-button { min-width: 60px; padding: 0 7px; }
+  body.chat-active .composer button[type=submit] { min-width: 50px; padding: 0 9px; }
+}
+@media (max-height: 520px) and (max-width: 900px) {
+  body.chat-active .messages { min-height: 0; }
+  .friends-panel.dm-open .friend-dm-messages { min-height: 0; }
+}
