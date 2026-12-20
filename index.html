@@ -13,17 +13,31 @@
     <div class="header-tools"><span class="online"><i></i> Talk freely. Stay anonymous.</span><span class="live-count" aria-live="polite"><i></i><strong id="onlineCount">0</strong> online now</span><button id="themeToggle" class="theme-toggle" type="button" aria-label="Turn dark mode on">🌙 Dark mode</button></div>
   </header>
   <main class="shell">
-    <section class="hero">
-      <div class="eyebrow">🌍 RANDOM TEXT CHAT</div>
-      <h1>Say hola to<br><span>someone new.</span></h1>
-      <p>Meet anonymous strangers. Stay unknown, feel connected.</p>
+    <section class="hero" id="homeHero">
+      <div class="eyebrow">🌍 HOLA PEOPLE</div>
+      <h1>Talk freely.<br><span>Stay anonymous.</span></h1>
+      <p>Text, photos, and friend requests — meet someone new.</p>
       <div class="panel" id="setup">
         <label for="nickname">Your nickname</label><input id="nickname" maxlength="24" placeholder="What should we call you?">
         <label for="age">Your age</label><input id="age" type="number" min="18" max="120" placeholder="18+ only">
         <label for="gender">I am</label><select id="gender"><option value="">Choose gender</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select>
         <label class="check"><input id="adult" type="checkbox"> I confirm I am 18 years or older.</label>
-        <button id="start" class="primary">Start chatting <span>→</span></button>
-        <p class="fine">By continuing, you agree to be respectful. Do not share personal or sensitive information.</p>
+        <button id="start" class="primary">Continue <span>→</span></button>
+        <p class="fine">First visit only: set your nickname, age and gender. Your browser will remember this device.</p>
+      </div>
+      <div class="welcome-panel" id="welcomePanel" hidden>
+        <img src="logo.svg" class="welcome-logo" alt="HOLA PEOPLE logo">
+        <div class="welcome-brand">HOLA <b>PEOPLE</b></div>
+        <div class="welcome-kicker">Talk freely. Stay anonymous.</div>
+        <h2>Talk to one random stranger.</h2>
+        <p class="welcome-subtitle">No signup. Text, photo, add friends.</p>
+        <div class="welcome-online"><i></i><strong id="welcomeOnlineCount">0</strong> people online now</div>
+        <button id="welcomeStart" class="welcome-start" type="button">Start chatting <span>→</span></button>
+        <div class="welcome-info">
+          <div class="welcome-pill">🔒 No public profile</div>
+          <div class="welcome-points"><span>✓ Text and photo chat</span><span>✓ Send friend requests</span><span>✓ Private friends chat</span></div>
+          <p>Stranger chats are temporary and end when you leave. Accepted friends can keep chatting in private messages. Stay respectful and never share sensitive personal information. You must be 18 or older.</p>
+        </div>
       </div>
     </section>
     <section class="chat" id="chat" hidden>
