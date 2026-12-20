@@ -941,12 +941,13 @@ $("appToastClose")?.addEventListener("click", () => {
 
 function showFriendListView() {
   closeFriendDMChannel();
+  if (friendsPanel) friendsPanel.classList.remove("dm-open");
   friendDMConversationId = null;
   activeFriendId = null;
   if ($("friendsContent")) $("friendsContent").hidden = false;
   if ($("friendDMView")) $("friendDMView").hidden = true;
   if ($("friendDMBack")) $("friendDMBack").hidden = true;
-  if ($("friendsPanelTitle")) $("friendsPanelTitle").textContent = "Friends & Chats";
+  if ($("friendsPanelTitle")) $("friendsPanelTitle").textContent = "Friends Chats box";
 }
 
 function closeFriendsPanel() {
@@ -1063,10 +1064,11 @@ async function openFriendDirectChat(friendId, friendName) {
   }
 
   friendDMConversationId = conversation.id;
-  if ($("friendsContent")) $("friendsContent").hidden = true;
+  if ($("friendsContent")) $("friendsContent").hidden = false;
   $("friendDMView").hidden = false;
-  $("friendDMBack").hidden = false;
-  $("friendsPanelTitle").textContent = "Messages";
+  $("friendDMBack").hidden = true;
+  $("friendsPanel").classList.add("dm-open");
+  $("friendsPanelTitle").textContent = "Friends Chats box";
   $("friendDMName").textContent = activeFriendName;
   await loadFriendDirectMessages(friendDMConversationId);
   closeFriendDMChannel();
@@ -1114,6 +1116,7 @@ $("friendDMBack")?.addEventListener("click", async () => {
   showFriendListView();
   await loadFriends();
 });
+$("friendsReturnStranger")?.addEventListener("click", () => closeFriendsPanel());
 $("friendDMForm")?.addEventListener("submit", async event => {
   event.preventDefault();
   const input = $("friendDMInput");
