@@ -1147,7 +1147,7 @@ async function openFriendDirectChat(friendId, friendName) {
   if ($("friendDMTyping")) { $("friendDMTyping").textContent = "Private conversation"; $("friendDMTyping").classList.remove("is-typing"); }
   if ($("friendsContent")) $("friendsContent").hidden = false;
   $("friendDMView").hidden = false;
-  $("friendDMBack").hidden = true;
+  $("friendDMBack").hidden = false;
   $("friendsPanel").classList.add("dm-open");
   $("friendsPanelTitle").textContent = "Friends Chats box";
   $("friendDMName").textContent = activeFriendName;
