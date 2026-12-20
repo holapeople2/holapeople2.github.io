@@ -1012,6 +1012,7 @@ function showFriendListView() {
 function closeFriendsPanel() {
   showFriendListView();
   if (friendsPanel) friendsPanel.hidden = true;
+  document.body.classList.remove("friends-screen-active");
 }
 
 async function loadFriends() {
@@ -1149,6 +1150,7 @@ async function openFriendDirectChat(friendId, friendName) {
   $("friendDMView").hidden = false;
   $("friendDMBack").hidden = false;
   $("friendsPanel").classList.add("dm-open");
+  document.body.classList.add("friends-screen-active");
   $("friendsPanelTitle").textContent = "Friends Chats box";
   $("friendDMName").textContent = activeFriendName;
   await loadFriendDirectMessages(friendDMConversationId);
@@ -1253,6 +1255,7 @@ function escapeFriendName(value) {
 async function showFriends() {
   if (!friendsPanel) return;
   friendsPanel.hidden = false;
+  document.body.classList.add("friends-screen-active");
   await loadFriends();
 }
 
