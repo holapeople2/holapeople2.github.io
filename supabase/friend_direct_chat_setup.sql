@@ -89,3 +89,10 @@ begin
     alter publication supabase_realtime add table public.friend_messages;
   end if;
 end $$;
+
+-- Permit the original sender to resend a previously declined request.
+drop policy if exists "Senders can resend declined requests" on public.friend_requests;
+create policy "Senders can resend declined requests"
+on public.friend_requests for update to authenticated
+using (auth.uid() = sender_id and status = 'declined')
+with check (auth.uid() = sender_id and status = 'pending');
