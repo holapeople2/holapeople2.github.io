@@ -748,7 +748,10 @@ async function initialize() {
   }
 }
 
+$("ageConfirm")?.addEventListener("change", () => { $("start").disabled = !$("ageConfirm").checked; });
+
 $("start").addEventListener("click", async () => {
+  if (!$("ageConfirm")?.checked) return alert("Please confirm that you are 18 or older.");
   const nickname = $("nickname").value.trim();
   if (!nickname) return alert("Please enter a nickname.");
 
