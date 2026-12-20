@@ -558,3 +558,42 @@ body.friends-screen-active .friends-panel.dm-open .friend-dm-composer {
     padding-right: 8px !important;
   }
 }
+
+
+/* HOLA PEOPLE private DM action menu + selectable chat backgrounds */
+.friend-dm-head{position:relative!important;display:flex!important;align-items:center!important;gap:10px!important}
+.friend-dm-title{min-width:0;flex:1}
+.friend-dm-title strong{display:block}
+.friend-dm-tools{position:relative;display:flex;align-items:center;gap:5px;margin-left:auto;flex:0 0 auto}
+.friend-dm-tool{display:grid;place-items:center;width:38px;height:38px;min-height:38px;padding:0;border:1px solid #e5e0f4;border-radius:12px;background:linear-gradient(145deg,#fff,#f4f0ff);color:#5e50cb;font-size:22px;font-weight:800;cursor:pointer}
+.friend-dm-tool:hover{background:#eee9ff}
+.friend-dm-more-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:190px;padding:6px;border:1px solid #e5e0f4;border-radius:14px;background:#fff;box-shadow:0 12px 32px #24174b24}
+.friend-dm-more-menu[hidden],.friend-dm-theme-picker[hidden]{display:none!important}
+.friend-dm-more-menu button{display:block;width:100%;padding:11px 10px;border:0;border-radius:9px;background:transparent;color:#312b49;text-align:left;font-size:13px;font-weight:700;cursor:pointer}
+.friend-dm-more-menu button:hover{background:#f3f0ff}
+.friend-dm-theme-picker{flex:0 0 auto;padding:10px 14px;border-bottom:1px solid #e8e6f1;background:#fff}
+.friend-dm-theme-title{margin:0 0 9px;font-size:12px;font-weight:850;color:#6a5bd4}
+.friend-dm-theme-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.friend-dm-theme-grid button{min-height:34px;padding:5px 3px;border:1px solid #e5e0f4;border-radius:9px;background:#f8f6ff;color:#4a4268;font-size:11px;font-weight:750;cursor:pointer}
+.friend-dm-theme-grid button:hover{border-color:#8979ef;background:#eeeaff}
+#friendDMMessages[data-theme="default"]{background:linear-gradient(180deg,#fbfaff,#f8fbfa)!important}
+#friendDMMessages[data-theme="dark"]{background:linear-gradient(145deg,#151521,#25243a)!important}
+#friendDMMessages[data-theme="love"]{background-color:#fff0f7!important;background-image:radial-gradient(circle at 20px 22px,#ffb7d5 0 5px,transparent 6px),radial-gradient(circle at 52px 54px,#f8c7e0 0 5px,transparent 6px),linear-gradient(135deg,#fff0f7,#fce4f2)!important;background-size:74px 74px!important}
+#friendDMMessages[data-theme="flowers"]{background-color:#fff8f0!important;background-image:radial-gradient(circle at 18px 18px,#f6b9d4 0 5px,transparent 6px),radial-gradient(circle at 18px 10px,#f6b9d4 0 4px,transparent 5px),radial-gradient(circle at 10px 18px,#f6b9d4 0 4px,transparent 5px),radial-gradient(circle at 26px 18px,#f6b9d4 0 4px,transparent 5px),radial-gradient(circle at 18px 26px,#f6b9d4 0 4px,transparent 5px),linear-gradient(135deg,#fff8f0,#f0fff5)!important;background-size:58px 58px!important}
+#friendDMMessages[data-theme="spider"]{background-color:#17151f!important;background-image:repeating-radial-gradient(circle at 0 0,transparent 0 20px,#4b3548 21px 22px,transparent 23px 38px),repeating-conic-gradient(from 0deg at 0 0,#3b273b 0deg 1deg,transparent 1deg 15deg),linear-gradient(135deg,#211622,#141821)!important;background-size:80px 80px!important}
+#friendDMMessages[data-theme="ocean"]{background:linear-gradient(145deg,#dff8ff,#c6e8ff 45%,#e4f7ff)!important}
+#friendDMMessages[data-theme="aurora"]{background:linear-gradient(135deg,#dfffea,#d9e5ff 45%,#f4dcff)!important}
+#friendDMMessages[data-theme="sunset"]{background:linear-gradient(135deg,#ffe4c9,#ffcde0 50%,#e8d7ff)!important}
+body.dark-mode .friend-dm-tool{background:linear-gradient(145deg,#302a43,#252033);border-color:#514766;color:#c9bcff}
+body.dark-mode .friend-dm-more-menu{background:#252033;border-color:#514766}
+body.dark-mode .friend-dm-more-menu button{color:#f4f1ff}
+body.dark-mode .friend-dm-more-menu button:hover{background:#38314f}
+body.dark-mode .friend-dm-theme-picker{background:#211e2d;border-color:#403850}
+body.dark-mode .friend-dm-theme-grid button{background:#302a43;border-color:#514766;color:#e5ddff}
+@media(max-width:520px){
+ .friend-dm-tool{width:34px;height:34px;min-height:34px;border-radius:10px}
+ .friend-dm-tools{gap:4px}
+ .friend-dm-theme-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .friend-dm-theme-grid button{font-size:10px;min-height:32px}
+ .friend-dm-theme-picker{padding:8px}
+}
