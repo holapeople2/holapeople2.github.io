@@ -321,3 +321,8 @@ body.dark-mode .friends-panel.dm-open .friend-dm-composer{background:#211e2d;bor
 
 .friend-dm-unread-badge{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;margin-left:auto;padding:0 7px;border-radius:999px;background:linear-gradient(135deg,#f04e73,#d92f59);color:#fff;font-size:11px;font-weight:900;box-shadow:0 3px 10px #d92f5930}
 .friend-dm-unread-badge[hidden]{display:none!important}
+
+/* Messenger typing animation for friend direct chats */
+#friendDMTyping.is-typing{color:#20a875!important;font-weight:800;}
+#friendDMTyping.is-typing::after{content:"";display:inline-block;width:18px;height:5px;margin-left:5px;vertical-align:middle;border-radius:8px;background:radial-gradient(circle at 2px 2px,#20a875 2px,transparent 2.5px),radial-gradient(circle at 9px 2px,#20a875 2px,transparent 2.5px),radial-gradient(circle at 16px 2px,#20a875 2px,transparent 2.5px);animation:friendTypingPulse 1s ease-in-out infinite;}
+@keyframes friendTypingPulse{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
