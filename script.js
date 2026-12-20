@@ -1169,7 +1169,7 @@ async function openFriendDirectChat(friendId, friendName) {
       if (!payload || payload.user_id === currentUser.id || payload.user_id !== activeFriendId) return;
       const status = $("friendDMTyping");
       if (!status) return;
-      status.textContent = payload.isTyping ? "লিখছে…" : "Private conversation";
+      status.textContent = payload.isTyping ? "typing..." : "Private conversation";
       status.classList.toggle("is-typing", Boolean(payload.isTyping));
     })
     .subscribe(status => {
