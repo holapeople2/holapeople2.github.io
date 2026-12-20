@@ -638,3 +638,6 @@ body.dark-mode.welcome-mode .welcome-pill{background:#1c3a30;color:#62d5aa}
 
 .welcome-panel h2.welcome-headline{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;width:100%;}
 .welcome-panel h2.welcome-headline span{display:block;text-align:center;}
+
+/* Center the welcome page feature subtitle */
+.welcome-panel .welcome-subtitle{text-align:center!important;width:100%;}
