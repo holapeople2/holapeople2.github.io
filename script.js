@@ -884,7 +884,7 @@ async function handleIncomingFriendRequest(request) {
 
 function setupFriendRequestNotifications() {
   if (!db || !currentUser || friendRequestChannel) return;
-  friendRequestChannel = db.channel("friend-requests-" + currentUser.id)
+  setupFriendDMNotifications();\n  friendRequestChannel = db.channel("friend-requests-" + currentUser.id)
     .on("postgres_changes", {
       event: "INSERT",
       schema: "public",
@@ -898,7 +898,64 @@ function setupFriendRequestNotifications() {
     });
 }
 
-// FRIEND REQUESTS AND FRIEND LIST
+
+/* Direct friend message notifications + unread badge in Friends list */
+const FRIEND_DM_UNREAD_KEY = "hola-friend-dm-unread-v1";
+let friendDMNotificationChannel = null;
+function getFriendDMUnread() {
+  try { return JSON.parse(localStorage.getItem(FRIEND_DM_UNREAD_KEY) || "{}"); }
+  catch (_) { return {}; }
+}
+function setFriendDMUnread(unread) {
+  try { localStorage.setItem(FRIEND_DM_UNREAD_KEY, JSON.stringify(unread)); } catch (_) {}
+  updateFriendDMUnreadBadge();
+}
+function updateFriendDMUnreadBadge() {
+  const unread = getFriendDMUnread();
+  const total = Object.values(unread).reduce((sum, value) => sum + (Number(value) || 0), 0);
+  const heading = friendsContent?.querySelector(".accepted-section .friends-section-title");
+  if (!heading) return;
+  let badge = heading.querySelector(".friend-dm-unread-badge");
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.className = "friend-dm-unread-badge";
+    badge.setAttribute("aria-label", "Unread personal messages");
+    heading.appendChild(badge);
+  }
+  badge.textContent = total > 0 ? String(total) : "";
+  badge.hidden = total <= 0;
+}
+function notifyIncomingFriendDM(message) {
+  if (!message || !message.id || message.sender_id === currentUser?.id) return;
+  const unread = getFriendDMUnread();
+  const convId = message.conversation_id;
+  if (friendDMConversationId === convId && friendsPanel && !friendsPanel.hidden) {
+    return; // This direct conversation is already open and visible.
+  }
+  unread[convId] = (Number(unread[convId]) || 0) + 1;
+  setFriendDMUnread(unread);
+  const friendLabel = "A friend";
+  showAppToast("New personal message", friendLabel + " sent you a message.");
+  if (document.hidden && "Notification" in window && Notification.permission === "granted") {
+    const notice = new Notification("HOLA PEOPLE — New message", {
+      body: friendLabel + " sent you a personal message.",
+      tag: "friend-message-" + message.id
+    });
+    notice.onclick = () => { window.focus(); showFriends(); notice.close(); };
+  }
+  playFriendRequestSound();
+}
+function setupFriendDMNotifications() {
+  if (!db || !currentUser || friendDMNotificationChannel) return;
+  friendDMNotificationChannel = db.channel("friend-dm-notifications-" + currentUser.id)
+    .on("postgres_changes", {event:"INSERT",schema:"public",table:"friend_messages"}, payload => {
+      notifyIncomingFriendDM(payload.new);
+    })
+    .subscribe(status => {
+      if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") console.error("Friend DM notifications connection:", status);
+    });
+}
+\n// FRIEND REQUESTS AND FRIEND LIST
 const friendsPanel = $("friendsPanel");
 const friendsContent = $("friendsContent");
 
@@ -1029,7 +1086,7 @@ async function loadFriends() {
     });
   });
 
-  friendsContent.querySelectorAll("[data-friend-chat]").forEach(button => {
+  updateFriendDMUnreadBadge();\n  friendsContent.querySelectorAll("[data-friend-chat]").forEach(button => {
     button.addEventListener("click", () => openFriendDirectChat(button.dataset.friendChat, button.dataset.friendName));
   });
 }
