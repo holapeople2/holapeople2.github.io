@@ -1124,6 +1124,11 @@ async function openFriendDirectChat(friendId, friendName) {
   }
 
   friendDMConversationId = conversation.id;
+  // Opening this conversation marks its accumulated incoming messages as seen.
+  const unreadDMs = getFriendDMUnread();
+  delete unreadDMs[friendDMConversationId];
+  setFriendDMUnread(unreadDMs);
+  if ($("friendDMTyping")) { $("friendDMTyping").textContent = "Private conversation"; $("friendDMTyping").classList.remove("is-typing"); }
   if ($("friendsContent")) $("friendsContent").hidden = false;
   $("friendDMView").hidden = false;
   $("friendDMBack").hidden = true;
@@ -1136,12 +1141,43 @@ async function openFriendDirectChat(friendId, friendName) {
     .on("postgres_changes", {
       event: "*", schema: "public", table: "friend_messages",
       filter: "conversation_id=eq." + friendDMConversationId
-    }, () => loadFriendDirectMessages(friendDMConversationId))
+    }, payload => {
+      if (payload.eventType === "INSERT" && payload.new && payload.new.sender_id !== currentUser.id) {
+        const unreadNow = getFriendDMUnread();
+        delete unreadNow[friendDMConversationId];
+        setFriendDMUnread(unreadNow); // visible chat: incoming message is seen
+      }
+      loadFriendDirectMessages(friendDMConversationId);
+    })
+    .on("broadcast", { event: "typing" }, ({ payload }) => {
+      if (!payload || payload.user_id === currentUser.id || payload.user_id !== activeFriendId) return;
+      const status = $("friendDMTyping");
+      if (!status) return;
+      status.textContent = payload.isTyping ? "লিখছে…" : "Private conversation";
+      status.classList.toggle("is-typing", Boolean(payload.isTyping));
+    })
     .subscribe(status => {
       if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") console.error("Friend DM realtime:", status);
     });
   $("friendDMInput").focus();
 }
+
+let friendDMTypingTimer = null;
+function sendFriendDMTyping(isTyping) {
+  if (!friendDMChannel || !friendDMConversationId || !currentUser) return;
+  friendDMChannel.send({ type: "broadcast", event: "typing", payload: { user_id: currentUser.id, isTyping } })
+    .catch(error => console.error("Friend DM typing event failed:", error));
+}
+$("friendDMInput")?.addEventListener("input", () => {
+  const typing = Boolean($("friendDMInput").value.trim());
+  sendFriendDMTyping(typing);
+  clearTimeout(friendDMTypingTimer);
+  if (typing) friendDMTypingTimer = setTimeout(() => sendFriendDMTyping(false), 2200);
+});
+$("friendDMInput")?.addEventListener("blur", () => {
+  clearTimeout(friendDMTypingTimer);
+  sendFriendDMTyping(false);
+});
 
 async function loadFriendDirectMessages(conversationId) {
   if (!conversationId || friendDMConversationId !== conversationId) return;
@@ -1190,6 +1226,8 @@ $("friendDMForm")?.addEventListener("submit", async event => {
     return;
   }
   input.value = "";
+  clearTimeout(friendDMTypingTimer);
+  sendFriendDMTyping(false);
   await loadFriendDirectMessages(friendDMConversationId);
 });
 function escapeFriendName(value) {
