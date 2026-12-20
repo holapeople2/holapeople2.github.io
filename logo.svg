@@ -1,17 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="holaPink" x1="8" y1="10" x2="42" y2="54" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FF67C8"/><stop offset="1" stop-color="#E92D91"/>
-    </linearGradient>
-    <linearGradient id="holaViolet" x1="28" y1="12" x2="58" y2="56" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#A58BFF"/><stop offset="1" stop-color="#6245E8"/>
-    </linearGradient>
-  </defs>
-  <path d="M7 17.5A10.5 10.5 0 0 1 17.5 7h21A10.5 10.5 0 0 1 49 17.5v14A10.5 10.5 0 0 1 38.5 42H24L10 53V42h-2A10.5 10.5 0 0 1 7 31.5v-14Z" fill="url(#holaPink)" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/>
-  <path d="M24 25.5A10.5 10.5 0 0 1 34.5 15h18A10.5 10.5 0 0 1 63 25.5v14A10.5 10.5 0 0 1 52.5 50H44L33 59V50h-1A10.5 10.5 0 0 1 24 39.5v-14Z" fill="url(#holaViolet)" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/>
-  <g fill="#fff">
-    <circle cx="19" cy="25" r="2.8"/><circle cx="27" cy="25" r="2.8"/><circle cx="35" cy="25" r="2.8"/>
-    <circle cx="39" cy="34" r="2.7"/><circle cx="47" cy="34" r="2.7"/><circle cx="55" cy="34" r="2.7"/>
-  </g>
-  <path d="M31.8 11.5c-2.2-3.2-7.6-2.2-7.6 2 0 3.4 7.6 7.5 7.6 7.5s7.6-4.1 7.6-7.5c0-4.2-5.4-5.2-7.6-2Z" fill="#fff" fill-opacity=".92" transform="translate(0 0) scale(.68) translate(15 6)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3baff"/><stop offset=".45" stop-color="#9b42ff"/><stop offset="1" stop-color="#4200e8"/></linearGradient>
+ <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd0f0"/><stop offset=".4" stop-color="#ff48b8"/><stop offset="1" stop-color="#e60078"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="2.5"/></filter>
+</defs>
+<ellipse cx="43" cy="42" rx="25" ry="25" fill="#9a00ff" opacity=".32" filter="url(#glow)"/>
+<ellipse cx="85" cy="44" rx="25" ry="25" fill="#ff00a8" opacity=".32" filter="url(#glow)"/>
+<circle cx="42" cy="39" r="24" fill="url(#violet)" stroke="#f4d9ff" stroke-width="2"/>
+<circle cx="86" cy="41" r="24" fill="url(#pink)" stroke="#ffe0f4" stroke-width="2"/>
+<path d="M18 88C20 65 31 58 48 58c15 0 26 9 31 26l-4 31H20Z" fill="url(#violet)" stroke="#e9baff" stroke-width="2"/>
+<path d="M58 87c5-19 17-29 34-29 19 0 30 12 34 34l-4 23H58Z" fill="url(#pink)" stroke="#ffd0ee" stroke-width="2"/>
+<path d="M27 25c5-10 18-13 29-7" fill="none" stroke="url(#shine)" stroke-width="5" stroke-linecap="round"/>
+<path d="M71 27c6-9 19-12 29-5" fill="none" stroke="url(#shine)" stroke-width="5" stroke-linecap="round"/>
+<path d="M8 87C12 110 37 119 62 110c30-10 54-28 58-48 2-9-4-16-12-15 7 8-1 20-15 31-18 15-42 27-63 28C17 106 8 99 8 87Z" fill="url(#pink)" stroke="#ffb4e4" stroke-width="2"/>
+<path d="M10 86C12 101 24 109 41 108" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
 </svg>
