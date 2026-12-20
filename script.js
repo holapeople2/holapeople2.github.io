@@ -8,7 +8,7 @@ const $ = (id) => document.getElementById(id);
 let db;
 let currentUser = null;
 let currentChat = null;
-const ACTIVE_CHAT_STORAGE_KEY = "hola-people-active-chat";
+const ACTIVE_CHAT_STORAGE_KEY = "hola-people-active-chat";\nconst SAVED_PROFILE_KEY = "hola-people-saved-profile-v1";\nlet savedProfile = null;
 let chatChannel = null;
 let typingChannel = null;
 let typingTimer = null;
