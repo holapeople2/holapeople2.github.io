@@ -805,3 +805,40 @@ body.welcome-mode .hero-main .welcome-panel{color:#e5fff3!important}
 body.welcome-mode .welcome-headline{color:#e5fff3!important}
 body.welcome-mode .welcome-subtitle,body.welcome-mode .welcome-info{color:#8db5a4!important}
 @media(max-width:650px){.shell{min-height:calc(100dvh - 64px);padding-top:14px;padding-bottom:18px}.hero{margin:0 auto 14px}.hero:before{background-size:20px 20px}}
+
+/* Second (returning-user welcome) screen: center its panel/map vertically.
+   Scoped to welcome-mode so the first nickname/login page remains unchanged. */
+body.welcome-mode .shell{
+  min-height:100dvh!important;
+  height:auto!important;
+  margin:0 auto!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  justify-content:center!important;
+}
+body.welcome-mode .hero{
+  min-height:calc(100dvh - 36px)!important;
+  height:auto!important;
+  margin:0 auto!important;
+  padding:28px 34px!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+body.welcome-mode .hero-main{
+  align-self:center!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+}
+body.welcome-mode .hero-main .welcome-panel{
+  align-self:center!important;
+  margin:auto 0!important;
+}
+body.welcome-mode .world-map-card{
+  align-self:center!important;
+}
+@media(max-width:650px){
+  body.welcome-mode .shell{min-height:100dvh!important;padding:12px 14px!important}
+  body.welcome-mode .hero{min-height:calc(100dvh - 24px)!important;padding:20px 18px!important;justify-content:center!important}
+  body.welcome-mode .hero-main .welcome-panel{margin:auto!important}
+}
