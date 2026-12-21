@@ -733,3 +733,37 @@ body.dark-mode .map-private-pill{background:#17241fe8;border-color:#29483b;color
 body.welcome-mode .hero{background:linear-gradient(145deg,#f3fff9 0%,#f7fbff 55%,#f6f2ff 100%);border:1px solid #dcefe6}
 body.welcome-mode .hero-main .welcome-panel{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
 body.dark-mode.welcome-mode .hero{background:linear-gradient(145deg,#101f1b 0%,#101820 55%,#171326 100%);border-color:#243d34}
+
+/* Compact, reference-inspired hero: reduce oversized card and empty gaps */
+.shell{max-width:1260px;margin:18px auto;padding:0 22px}
+.hero{max-width:1210px;margin:8px auto 20px;padding:28px 34px;border-radius:28px;gap:28px;align-items:center;min-height:0}
+.hero-main{flex:0 1 46%;width:46%;text-align:left}
+.hero-main h1{font-size:clamp(34px,3.4vw,48px);line-height:1.1;letter-spacing:-1.7px}
+.hero-main>p{font-size:14px;margin:10px 0 13px}
+.hero-main .panel{max-width:100%;width:100%;padding:0!important;margin:0!important}
+.hero-main .entry-card-top{gap:12px;margin-bottom:14px}
+.hero-main .entry-card-top h2{margin:3px 0;font-size:20px}
+.hero-main .entry-card-top p{margin:2px 0;font-size:11px}
+.hero-main .entry-kicker{font-size:9px;letter-spacing:1px}
+.hero-main .entry-icon{width:42px;height:42px;flex:0 0 42px}
+.hero-main .panel label{font-size:11px;margin-bottom:6px}
+.hero-main .panel input:not([type=checkbox]){height:42px;margin-bottom:9px}
+.hero-main .nickname-hint{font-size:10px;line-height:1.35;margin:0 0 9px}
+.hero-main .age-confirm{font-size:11px;margin:3px 0 10px!important}
+.hero-main .entry-submit{height:44px;border-radius:10px;font-size:12px}
+.hero-main .entry-safety{margin-top:10px;padding:9px 11px}
+.hero-main .entry-safety p{font-size:10px;line-height:1.45;margin:0}
+.hero-main .fine{font-size:10px;line-height:1.4;margin:9px 0 0}
+.world-map-card{flex:1 1 54%;max-width:none;width:54%;padding:0!important;min-height:0}
+.world-map-svg{max-height:310px;margin:0;width:100%}
+.connected-badge{right:5%;top:15%;padding:10px 13px;border-radius:14px}
+.map-chat-bubble{left:7%;bottom:22%;padding:9px 12px;font-size:11px}
+.map-private-pill{right:5%;bottom:8%;padding:9px 12px;font-size:11px}
+body.welcome-mode .hero{min-height:0;padding:28px 34px;gap:28px}
+body.welcome-mode .hero-main{flex:0 1 46%;width:46%}
+body.welcome-mode .hero-main .welcome-panel{max-width:100%;width:100%;margin:0}
+body.welcome-mode .welcome-headline{font-size:clamp(28px,3vw,40px);line-height:1.1}
+body.welcome-mode .welcome-subtitle{margin:9px 0}
+body.welcome-mode .welcome-info{margin-top:12px}
+@media(max-width:850px){.shell{max-width:760px}.hero{padding:24px;gap:18px}.hero-main{flex-basis:48%;width:48%}.hero-main h1{font-size:clamp(30px,4.4vw,40px)}.world-map-svg{max-height:260px}.connected-badge{top:13%;right:3%;padding:8px 10px}.map-chat-bubble{left:3%;bottom:20%;font-size:10px}.map-private-pill{right:3%;bottom:6%;font-size:10px}}
+@media(max-width:650px){.shell{padding:0 14px;margin:12px auto}.hero{flex-direction:column;align-items:stretch;gap:16px;padding:20px 18px;border-radius:22px;margin:4px auto 14px}.hero-main{width:100%;flex:1 1 auto;text-align:left}.hero-main h1{font-size:36px}.hero-main>p{font-size:13px;margin:8px 0 12px}.hero-main .panel{max-width:100%;margin:0!important}.world-map-card{width:100%;flex:1 1 auto;max-width:100%;margin:0 auto;padding:0!important}.world-map-svg{max-height:235px}.connected-badge{top:12%;right:4%;padding:7px 9px}.connected-badge strong{font-size:11px}.connected-badge small{font-size:9px}.map-chat-bubble{left:4%;bottom:20%;padding:7px 9px;font-size:9px}.map-private-pill{right:3%;bottom:5%;padding:7px 9px;font-size:9px}body.welcome-mode .hero{flex-direction:column;align-items:stretch;gap:16px;padding:20px 18px}body.welcome-mode .hero-main{width:100%;flex:auto;text-align:left}body.welcome-mode .hero-main .welcome-panel{max-width:100%;margin:0}}
