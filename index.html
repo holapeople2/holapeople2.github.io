@@ -14,6 +14,7 @@
   </header>
   <main class="shell">
     <section class="hero" id="homeHero">
+      <div class="hero-main">
       
       <h1>Talk to random<br><span>stranger.</span></h1>
       <p>No signup. No personal info. No pressure.</p>
@@ -39,6 +40,34 @@
           <p>Stranger chats are temporary and end when you leave. Accepted friends can keep chatting in private messages. Stay respectful and never share sensitive personal information. You must be 18 or older.</p>
         </div>
       </div>
+    </div>
+      <aside class="world-map-card" aria-label="Illustrative animated global connections">
+        <div class="world-map-heading"><span class="world-map-kicker">HOLA PEOPLE GLOBAL</span><strong>Meet across the world.</strong><span class="world-map-subtitle">A new conversation is just one connection away.</span></div>
+        <svg class="world-map-svg" id="worldMapSvg" viewBox="0 0 900 500" role="img" aria-label="Dotted world map with animated connection arcs">
+          <defs>
+            <pattern id="worldDots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2.4" cy="2.4" r="1.65" fill="currentColor" opacity=".62"/></pattern>
+            <linearGradient id="routeGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#35d6a2"/><stop offset="100%" stop-color="#ff5c91"/></linearGradient>
+            <filter id="routeGlow"><feGaussianBlur stdDeviation="3.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g class="world-land" fill="url(#worldDots)" stroke="currentColor" stroke-width="1" stroke-opacity=".05">
+            <path d="M70 100 L110 62 185 48 245 75 280 122 255 158 218 170 190 220 160 230 142 195 105 180 82 145Z"/>
+            <path d="M205 235 L245 250 275 295 265 345 240 405 215 440 195 390 185 335 170 285Z"/>
+            <path d="M370 95 L420 65 485 75 515 110 500 145 465 155 450 190 420 180 395 145Z"/>
+            <path d="M420 195 L465 185 505 220 520 270 495 325 465 375 435 350 415 300 395 245Z"/>
+            <path d="M495 85 L570 60 660 75 735 115 810 155 790 205 740 220 700 195 660 220 620 195 580 160 535 145Z"/>
+            <path d="M590 225 L650 240 690 280 675 320 635 345 600 310 570 270Z"/>
+            <path d="M700 340 L760 330 820 365 800 410 745 425 700 395Z"/>
+            <path d="M330 165 L355 155 370 175 350 195Z"/>
+          </g>
+          <g class="world-routes" filter="url(#routeGlow)">
+            <path id="routePrimary" class="world-route" d="M600 310 Q530 110 470 130"/>
+            <path id="routeSecondary" class="world-route secondary" d="M600 310 Q700 220 760 250"/>
+          </g>
+          <g class="world-nodes"><circle id="routeNodeA" cx="600" cy="310" r="5"/><circle id="routeNodeB" cx="470" cy="130" r="5"/><circle id="routeNodeC" cx="760" cy="250" r="4"/></g>
+        </svg>
+        <div class="connected-badge" id="globalConnectedBadge"><span class="connected-pulse"></span><div><strong>Connected</strong><small id="connectedCountries">Bangladesh ↔ Sweden</small></div></div>
+        <div class="map-caption"><span class="map-caption-dot"></span>GLOBAL CONNECTIONS <span class="map-caption-note">Illustrative animation</span></div>
+      </aside>
     </section>
     <section class="chat" id="chat" hidden>
       <div class="chat-head"><div><span class="pulse"></span><strong id="partner">Stranger</strong><small>Connected for a friendly chat <span class="chat-live-count"><i></i><strong id="chatOnlineCount">0</strong> online now</span></small></div><div class="chat-head-actions"><button id="chatFriends" class="quiet" type="button">👥 Friends Chat</button><button id="addFriend" class="quiet add-friend" type="button">＋ Add Friend</button><div class="chat-menu-wrap"><button id="chatMenuToggle" class="quiet chat-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false">☰ Menu</button><div id="chatMenu" class="chat-menu" hidden><button id="backHome" type="button">← Back to Home</button><div class="chat-menu-divider"></div><button id="end" type="button">End chat</button><button id="report" type="button">Report</button><button id="block" type="button">Block</button><div class="chat-menu-divider"></div><button id="menuDarkMode" type="button">🌙 Dark mode</button><button id="menuLightMode" type="button">☀️ Light mode</button></div></div></div></div>
