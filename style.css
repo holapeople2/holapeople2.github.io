@@ -656,3 +656,41 @@ body.dark-mode.welcome-mode .welcome-pill{background:#1c3a30;color:#62d5aa}
 #setup .entry-submit{margin-bottom:13px}
 #setup .entry-safety{margin-top:2px}
 @media(max-width:520px){#setup.panel{max-width:100%;padding:24px 20px 23px}#setup .entry-submit{margin-bottom:12px}}
+
+/* Animated global connections map — responsive hero extension */
+.shell{max-width:1380px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,4vw,64px);text-align:left;padding:18px 0 28px}
+.hero-main{flex:0 1 48%;min-width:0;text-align:left}
+.hero-main h1{font-size:clamp(38px,4.3vw,62px);letter-spacing:-2px}
+.hero-main>p{color:var(--muted);margin:16px 0 23px;font-size:15px}
+.hero-main .panel{margin:0;width:min(100%,430px)}
+.world-map-card{position:relative;flex:1 1 52%;min-width:0;max-width:690px;padding:28px 22px 20px;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,#f4fff9 0%,#f6fbff 52%,#f5f2ff 100%);border:1px solid #dcefe6;box-shadow:0 24px 70px #1a785a12;color:#173b32}
+.world-map-heading{position:relative;z-index:2;display:flex;flex-direction:column;gap:7px;padding:0 8px}
+.world-map-kicker{font-size:10px;font-weight:800;letter-spacing:2px;color:#20a77b}
+.world-map-heading strong{font:800 clamp(22px,2.5vw,32px)/1.15 Manrope,sans-serif;letter-spacing:-.7px;color:#173b32}
+.world-map-subtitle{font-size:12px;color:#718a81}
+.world-map-svg{display:block;width:100%;height:auto;max-height:390px;margin:4px 0 -12px;color:#6bc8a5;overflow:visible}
+.world-land{opacity:.92}
+.world-route{fill:none;stroke:url(#routeGradient);stroke-width:2.8;stroke-linecap:round;stroke-dasharray:9 8;animation:routeFlow 3.2s linear infinite;opacity:.95}
+.world-route.secondary{stroke-width:2;opacity:.7;animation-duration:4.1s}
+.world-nodes circle{fill:#ff5c91;stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 5px #ff5c9170);animation:nodePulse 2s ease-in-out infinite}
+.world-nodes #routeNodeA{fill:#24bd91}.world-nodes #routeNodeC{animation-delay:.6s}
+.connected-badge{position:absolute;z-index:3;right:25px;top:24%;display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid #d8eee4;border-radius:16px;background:#ffffffd9;box-shadow:0 10px 28px #1b624214;backdrop-filter:blur(10px);animation:badgeFloat 4s ease-in-out infinite}
+.connected-badge strong{display:block;font-size:13px;color:#173b32}
+.connected-badge small{display:block;margin-top:3px;font-size:11px;color:#668278;white-space:nowrap}
+.connected-pulse{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#22c58e;box-shadow:0 0 0 4px #22c58e25,0 0 14px #22c58e70;animation:connectedPulse 1.7s ease-in-out infinite}
+.map-caption{display:flex;align-items:center;gap:8px;padding:0 9px;font-size:10px;font-weight:800;letter-spacing:1.2px;color:#5c9780}
+.map-caption-dot{width:6px;height:6px;border-radius:50%;background:#28c492}
+.map-caption-note{margin-left:auto;font-size:9px;font-weight:600;letter-spacing:.2px;color:#8ba59a}
+@keyframes routeFlow{to{stroke-dashoffset:-68}}
+@keyframes nodePulse{0%,100%{r:4;opacity:.8}50%{r:7;opacity:1}}
+@keyframes connectedPulse{0%,100%{box-shadow:0 0 0 4px #22c58e25,0 0 10px #22c58e55}50%{box-shadow:0 0 0 7px #22c58e12,0 0 18px #22c58e90}}
+@keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+body.dark-mode .world-map-card{background:linear-gradient(145deg,#101f1b 0%,#101820 52%,#171326 100%);border-color:#243d34;box-shadow:0 24px 70px #0005;color:#9be3c2}
+body.dark-mode .world-map-heading strong{color:#e9f7ef}body.dark-mode .world-map-subtitle{color:#94aaa0}body.dark-mode .world-map-svg{color:#2b8064}
+body.dark-mode .connected-badge{background:#17241fe8;border-color:#29483b;box-shadow:0 10px 28px #0004}
+body.dark-mode .connected-badge strong{color:#e8f5ed}body.dark-mode .connected-badge small{color:#9cb7aa}
+body.dark-mode .map-caption{color:#75c9a2}body.dark-mode .map-caption-note{color:#829b90}
+@media(max-width:850px){.shell{max-width:760px}.hero{gap:24px}.hero-main{flex-basis:50%}.world-map-card{padding:22px 16px 16px}.connected-badge{right:14px;top:25%;padding:9px 12px}.connected-badge small{font-size:10px}.world-map-svg{max-height:300px}}
+@media(max-width:650px){.hero{flex-direction:column;align-items:stretch;gap:22px;padding:8px 0 20px}.hero-main{width:100%;text-align:center}.hero-main h1{font-size:clamp(38px,9vw,52px)}.hero-main>p{font-size:14px}.hero-main .panel{margin:0 auto}.world-map-card{width:100%;max-width:550px;margin:0 auto;padding:22px 15px 16px;border-radius:22px}.world-map-heading strong{font-size:24px}.world-map-svg{max-height:270px}.connected-badge{right:14px;top:24%;padding:8px 10px}.connected-badge strong{font-size:11px}.connected-badge small{font-size:9px}.map-caption{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.world-route,.world-nodes circle,.connected-pulse,.connected-badge{animation:none!important}}
