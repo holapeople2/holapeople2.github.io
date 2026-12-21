@@ -1433,3 +1433,70 @@ $("menuDarkMode")?.addEventListener("click", () => { setTheme("dark"); closeChat
 $("menuLightMode")?.addEventListener("click", () => { setTheme("light"); closeChatMenu(); });
 
 
+
+/* Animated illustrative country-to-country routes on the homepage map.
+   These pairs are visual examples, not geolocated live match data. */
+(() => {
+  const badge = document.getElementById("connectedCountries");
+  const routeA = document.getElementById("routePrimary");
+  const routeB = document.getElementById("routeSecondary");
+  const nodeA = document.getElementById("routeNodeA");
+  const nodeB = document.getElementById("routeNodeB");
+  const nodeC = document.getElementById("routeNodeC");
+  if (!badge || !routeA || !routeB || !nodeA || !nodeB || !nodeC) return;
+
+  const places = {
+    "Bangladesh":[600,310], "Sweden":[470,130], "India":[570,330], "Nepal":[610,285],
+    "Japan":[760,250], "Pakistan":[545,275], "United Arab Emirates":[555,300],
+    "United Kingdom":[445,190], "United States":[185,205], "Canada":[220,130],
+    "Germany":[490,200], "France":[465,220], "Indonesia":[700,360], "Brazil":[265,365],
+    "Australia":[775,405], "Thailand":[650,320], "South Korea":[745,255], "Kenya":[525,350],
+    "Nigeria":[475,330], "Egypt":[500,285], "Saudi Arabia":[545,305], "Turkey":[515,235],
+    "Italy":[485,230], "Spain":[445,245], "China":[655,225], "Malaysia":[670,340],
+    "Singapore":[680,350], "Sri Lanka":[590,360], "South Africa":[510,410], "Mexico":[245,260],
+    "Argentina":[285,420], "New Zealand":[835,440], "Norway":[450,105], "Finland":[500,115],
+    "Netherlands":[470,195], "Switzerland":[480,215], "Poland":[510,190], "Ukraine":[535,205],
+    "Vietnam":[680,300], "Philippines":[730,330], "Greece":[510,250], "Portugal":[420,250],
+    "Ireland":[425,185], "Iceland":[390,115], "Morocco":[430,285], "Ghana":[465,340],
+    "Ethiopia":[540,350], "Tanzania":[535,380], "Chile":[255,430], "Peru":[240,330]
+  };
+  const pairs = [
+    ["Bangladesh","Sweden"],["Bangladesh","India"],["India","Nepal"],["Bangladesh","Japan"],
+    ["Pakistan","United Arab Emirates"],["United Kingdom","Bangladesh"],["United States","India"],
+    ["Germany","Nepal"],["Indonesia","Bangladesh"],["Canada","France"],["Japan","Thailand"],
+    ["Brazil","Portugal"],["Australia","India"],["South Korea","Bangladesh"],["Kenya","Sweden"],
+    ["Nigeria","United Kingdom"],["Egypt","Germany"],["Saudi Arabia","Pakistan"],["China","Canada"],
+    ["Malaysia","Nepal"],["Singapore","Bangladesh"],["Sri Lanka","India"],["South Africa","France"],
+    ["Mexico","United States"],["Argentina","Spain"],["New Zealand","Japan"],["Norway","India"],
+    ["Finland","Bangladesh"],["Netherlands","Philippines"],["Switzerland","Indonesia"],["Poland","Thailand"],
+    ["Ukraine","United Kingdom"],["Vietnam","Australia"],["Greece","Canada"],["Portugal","Japan"],
+    ["Ireland","Nepal"],["Iceland","Germany"],["Morocco","Sweden"],["Ghana","India"],
+    ["Ethiopia","United Arab Emirates"],["Tanzania","France"],["Chile","Bangladesh"],["Peru","South Korea"]
+  ];
+  let index = 0;
+  const point = country => places[country] || places.Bangladesh;
+  function arcPath(from, to, lift=85) {
+    const [x1,y1]=point(from), [x2,y2]=point(to);
+    const mx=(x1+x2)/2, my=(y1+y2)/2;
+    const dx=x2-x1, dy=y2-y1;
+    const len=Math.max(1,Math.hypot(dx,dy));
+    const bend=Math.min(lift,Math.max(38,len*.22));
+    const cx=mx-(dy/len)*bend, cy=my+(dx/len)*bend-bend*.75;
+    return `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
+  }
+  function setNode(node, country) {
+    const [x,y]=point(country);
+    node.setAttribute("cx",x); node.setAttribute("cy",y);
+  }
+  function changePair() {
+    const pair=pairs[index % pairs.length];
+    const next=pairs[(index+7) % pairs.length];
+    badge.textContent=`${pair[0]} ↔ ${pair[1]}`;
+    routeA.setAttribute("d",arcPath(pair[0],pair[1],105));
+    routeB.setAttribute("d",arcPath(next[0],next[1],72));
+    setNode(nodeA,pair[0]); setNode(nodeB,pair[1]); setNode(nodeC,next[1]);
+    index++;
+  }
+  changePair();
+  window.setInterval(changePair, 4200);
+})();
