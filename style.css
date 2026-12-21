@@ -694,3 +694,11 @@ body.dark-mode .map-caption{color:#75c9a2}body.dark-mode .map-caption-note{color
 @media(max-width:850px){.shell{max-width:760px}.hero{gap:24px}.hero-main{flex-basis:50%}.world-map-card{padding:22px 16px 16px}.connected-badge{right:14px;top:25%;padding:9px 12px}.connected-badge small{font-size:10px}.world-map-svg{max-height:300px}}
 @media(max-width:650px){.hero{flex-direction:column;align-items:stretch;gap:22px;padding:8px 0 20px}.hero-main{width:100%;text-align:center}.hero-main h1{font-size:clamp(38px,9vw,52px)}.hero-main>p{font-size:14px}.hero-main .panel{margin:0 auto}.world-map-card{width:100%;max-width:550px;margin:0 auto;padding:22px 15px 16px;border-radius:22px}.world-map-heading strong{font-size:24px}.world-map-svg{max-height:270px}.connected-badge{right:14px;top:24%;padding:8px 10px}.connected-badge strong{font-size:11px}.connected-badge small{font-size:9px}.map-caption{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.world-route,.world-nodes circle,.connected-pulse,.connected-badge{animation:none!important}}
+
+/* Preserve the global map alongside the returning-visitor welcome card */
+body.welcome-mode .hero{flex-direction:row;align-items:center;justify-content:space-between;gap:clamp(22px,4vw,56px);min-height:calc(100dvh - 24px);padding:18px 0}
+body.welcome-mode .hero-main{flex:0 1 48%;width:auto;text-align:left}
+body.welcome-mode .hero-main h1,body.welcome-mode .hero-main>p{display:none!important}
+body.welcome-mode .hero-main .welcome-panel{margin:0;width:min(100%,550px)}
+body.welcome-mode .world-map-card{flex:1 1 52%}
+@media(max-width:650px){body.welcome-mode .hero{flex-direction:column;align-items:stretch;justify-content:center;min-height:auto;padding:14px 0;gap:20px}body.welcome-mode .hero-main{width:100%;text-align:center}body.welcome-mode .hero-main .welcome-panel{margin:0 auto}body.welcome-mode .world-map-card{width:100%;margin:0 auto}}
